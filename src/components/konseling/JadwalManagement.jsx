@@ -19,11 +19,14 @@ export default function JadwalManagement() {
     initialData: [],
   });
 
-  const { data: guruList, isLoading: isLoadingGuru } = useQuery({
+  const { data: allGuruList, isLoading: isLoadingGuru } = useQuery({
     queryKey: ['guru'],
     queryFn: () => base44.entities.Guru.list('nama'),
     initialData: [],
   });
+
+  // Filter to only show Guru BK
+  const guruBKList = allGuruList.filter(guru => guru.jabatan === "Guru BK");
 
   const createMutation = useMutation({
     mutationFn: (data) => base44.entities.JadwalKonseling.create(data),
@@ -99,7 +102,7 @@ export default function JadwalManagement() {
             {showForm && (
               <JadwalForm
                 jadwal={editingJadwal}
-                guruList={guruList}
+                guruList={guruBKList}
                 isLoadingGuru={isLoadingGuru}
                 onSubmit={handleSubmit}
                 onCancel={handleCancel}
