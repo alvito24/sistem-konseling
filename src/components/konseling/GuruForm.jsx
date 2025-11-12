@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Save, X, Upload, Image } from "lucide-react";
+import { Save, X, Upload, Image, Camera } from "lucide-react";
 
 export default function GuruForm({ guru, onSubmit, onCancel, isLoading }) {
   const [formData, setFormData] = useState(
@@ -28,7 +28,6 @@ export default function GuruForm({ guru, onSubmit, onCancel, isLoading }) {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    // Validasi file
     if (!file.type.startsWith('image/')) {
       alert('Harap pilih file gambar (PNG, JPG, atau JPEG)');
       return;
@@ -60,16 +59,22 @@ export default function GuruForm({ guru, onSubmit, onCancel, isLoading }) {
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -20 }}
-      className="mb-6"
+      className="mb-8"
     >
-      <Card className="border-2 border-blue-200 bg-blue-50/50">
-        <CardContent className="p-6">
-          <form onSubmit={handleSubmit} className="space-y-4">
+      <Card className="border-2 border-blue-300 shadow-xl overflow-hidden">
+        <div className="bg-gradient-to-r from-blue-100 to-indigo-100 p-6 border-b-2 border-blue-300">
+          <h3 className="text-xl font-bold text-blue-900 flex items-center gap-2">
+            <Camera className="w-6 h-6" />
+            {guru ? "Edit Data Guru" : "Tambah Data Guru Baru"}
+          </h3>
+        </div>
+        <CardContent className="p-6 md:p-8 bg-gradient-to-br from-white to-blue-50/30">
+          <form onSubmit={handleSubmit} className="space-y-6">
             {/* Foto Upload Section */}
-            <div className="flex flex-col items-center gap-4 pb-4 border-b">
-              <div className="relative">
+            <div className="flex flex-col items-center gap-4 pb-6 border-b-2 border-blue-200">
+              <div className="relative group">
                 {previewUrl ? (
-                  <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-blue-200 shadow-lg">
+                  <div className="w-36 h-36 rounded-full overflow-hidden border-4 border-blue-400 shadow-2xl ring-4 ring-blue-200 group-hover:scale-105 transition-transform duration-300">
                     <img 
                       src={previewUrl} 
                       alt="Preview" 
@@ -77,18 +82,21 @@ export default function GuruForm({ guru, onSubmit, onCancel, isLoading }) {
                     />
                   </div>
                 ) : (
-                  <div className="w-32 h-32 rounded-full bg-gray-200 flex items-center justify-center border-4 border-gray-300">
-                    <Image className="w-12 h-12 text-gray-400" />
+                  <div className="w-36 h-36 rounded-full bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center border-4 border-blue-400 shadow-xl group-hover:scale-105 transition-transform duration-300">
+                    <Image className="w-16 h-16 text-blue-500" />
                   </div>
                 )}
+                <div className="absolute bottom-2 right-2 w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center shadow-lg ring-4 ring-white">
+                  <Camera className="w-5 h-5 text-white" />
+                </div>
               </div>
               
               <div className="text-center">
                 <Label 
                   htmlFor="foto" 
-                  className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 bg-white border-2 border-blue-300 rounded-lg hover:bg-blue-50 transition-colors"
+                  className="cursor-pointer inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"
                 >
-                  <Upload className="w-4 h-4" />
+                  <Upload className="w-5 h-5" />
                   {uploading ? "Mengupload..." : previewUrl ? "Ganti Foto" : "Upload Foto"}
                 </Label>
                 <Input
@@ -99,15 +107,15 @@ export default function GuruForm({ guru, onSubmit, onCancel, isLoading }) {
                   disabled={uploading}
                   className="hidden"
                 />
-                <p className="text-xs text-gray-500 mt-2">
+                <p className="text-sm text-gray-600 mt-3 font-medium">
                   PNG, JPG, atau JPEG (Maks. 5MB)
                 </p>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <Label htmlFor="nama" className="text-gray-700 font-medium">
+                <Label htmlFor="nama" className="text-gray-700 font-semibold text-base">
                   Nama Guru <span className="text-red-500">*</span>
                 </Label>
                 <Input
@@ -116,12 +124,12 @@ export default function GuruForm({ guru, onSubmit, onCancel, isLoading }) {
                   onChange={(e) => handleChange("nama", e.target.value)}
                   placeholder="Masukkan nama lengkap"
                   required
-                  className="bg-white"
+                  className="bg-white border-2 border-blue-200 focus:border-blue-500 h-12 text-base"
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="no_telp" className="text-gray-700 font-medium">
+                <Label htmlFor="no_telp" className="text-gray-700 font-semibold text-base">
                   No. Telepon <span className="text-red-500">*</span>
                 </Label>
                 <Input
@@ -130,12 +138,12 @@ export default function GuruForm({ guru, onSubmit, onCancel, isLoading }) {
                   onChange={(e) => handleChange("no_telp", e.target.value)}
                   placeholder="Contoh: 081234567890"
                   required
-                  className="bg-white"
+                  className="bg-white border-2 border-blue-200 focus:border-blue-500 h-12 text-base"
                 />
               </div>
 
               <div className="space-y-2 md:col-span-2">
-                <Label htmlFor="jabatan" className="text-gray-700 font-medium">
+                <Label htmlFor="jabatan" className="text-gray-700 font-semibold text-base">
                   Jabatan <span className="text-red-500">*</span>
                 </Label>
                 <Select
@@ -143,7 +151,7 @@ export default function GuruForm({ guru, onSubmit, onCancel, isLoading }) {
                   onValueChange={(value) => handleChange("jabatan", value)}
                   required
                 >
-                  <SelectTrigger className="bg-white">
+                  <SelectTrigger className="bg-white border-2 border-blue-200 focus:border-blue-500 h-12 text-base">
                     <SelectValue placeholder="Pilih jabatan" />
                   </SelectTrigger>
                   <SelectContent>
@@ -154,23 +162,24 @@ export default function GuruForm({ guru, onSubmit, onCancel, isLoading }) {
               </div>
             </div>
 
-            <div className="flex justify-end gap-3 pt-4">
+            <div className="flex justify-end gap-4 pt-6 border-t-2 border-blue-200">
               <Button
                 type="button"
                 variant="outline"
                 onClick={onCancel}
                 disabled={isLoading || uploading}
+                className="px-6 py-3 h-12 text-base font-semibold border-2 border-gray-300 hover:bg-gray-100"
               >
-                <X className="w-4 h-4 mr-2" />
+                <X className="w-5 h-5 mr-2" />
                 Batal
               </Button>
               <Button
                 type="submit"
                 disabled={isLoading || uploading}
-                className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700"
+                className="px-6 py-3 h-12 text-base font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
               >
-                <Save className="w-4 h-4 mr-2" />
-                {isLoading ? "Menyimpan..." : guru ? "Update" : "Simpan"}
+                <Save className="w-5 h-5 mr-2" />
+                {isLoading ? "Menyimpan..." : guru ? "Update Data" : "Simpan Data"}
               </Button>
             </div>
           </form>

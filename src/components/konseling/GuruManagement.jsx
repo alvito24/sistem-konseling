@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Plus } from "lucide-react";
+import { Plus, Users } from "lucide-react";
 import { AnimatePresence } from "framer-motion";
 import GuruForm from "./GuruForm";
 import GuruList from "./GuruList";
@@ -70,22 +70,25 @@ export default function GuruManagement() {
 
   return (
     <div className="space-y-6">
-      <Card className="shadow-lg border-0 bg-white/80 backdrop-blur-sm">
-        <CardHeader className="border-b bg-gradient-to-r from-blue-50 to-purple-50">
+      <Card className="shadow-2xl border-0 bg-white/90 backdrop-blur-sm overflow-hidden">
+        <CardHeader className="bg-gradient-to-r from-blue-600 to-indigo-600 border-b-4 border-blue-700">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <CardTitle className="text-2xl font-bold text-gray-900">
+            <CardTitle className="text-2xl md:text-3xl font-bold text-white flex items-center gap-3">
+              <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">
+                <Users className="w-6 h-6 text-white" />
+              </div>
               Data Guru
             </CardTitle>
             <Button
               onClick={() => setShowForm(!showForm)}
-              className="w-full sm:w-auto bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-md"
+              className="w-full sm:w-auto bg-white text-blue-700 hover:bg-blue-50 shadow-lg font-semibold transform hover:scale-105 transition-all duration-300"
             >
-              <Plus className="w-4 h-4 mr-2" />
+              <Plus className="w-5 h-5 mr-2" />
               Tambah Guru
             </Button>
           </div>
         </CardHeader>
-        <CardContent className="p-6">
+        <CardContent className="p-6 md:p-8">
           <AnimatePresence>
             {showForm && (
               <GuruForm
