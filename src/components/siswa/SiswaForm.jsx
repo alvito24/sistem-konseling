@@ -17,6 +17,7 @@ const JURUSAN = [
   "Otomatisasi Tata Kelola Perkantoran (OTKP)",
   "Multimedia (MM)"
 ];
+const RENCANA_KARIR = ["Bekerja", "Kuliah"];
 
 export default function SiswaForm({ siswa, onSubmit, onCancel, isLoading }) {
   const [formData, setFormData] = useState(
@@ -267,17 +268,25 @@ export default function SiswaForm({ siswa, onSubmit, onCancel, isLoading }) {
                 />
               </div>
 
-              <div className="space-y-2 md:col-span-2">
+              <div className="space-y-2">
                 <Label htmlFor="rencana_karir" className="text-gray-700 font-semibold text-base">
                   Rencana Karir
                 </Label>
-                <Textarea
-                  id="rencana_karir"
+                <Select
                   value={formData.rencana_karir}
-                  onChange={(e) => handleChange("rencana_karir", e.target.value)}
-                  placeholder="Tuliskan rencana karir siswa..."
-                  className="bg-white border-2 border-sky-200 focus:border-sky-500 h-24 text-base"
-                />
+                  onValueChange={(value) => handleChange("rencana_karir", value)}
+                >
+                  <SelectTrigger className="bg-white border-2 border-sky-200 focus:border-sky-500 h-12 text-base">
+                    <SelectValue placeholder="Pilih rencana karir" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {RENCANA_KARIR.map((karir) => (
+                      <SelectItem key={karir} value={karir}>
+                        {karir}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
             </div>
 
