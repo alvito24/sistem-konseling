@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Pencil, Trash2, Phone, User, Briefcase, Award } from "lucide-react";
+import { Pencil, Trash2, Phone, User, Briefcase, Award, CreditCard } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function GuruList({ guruList, isLoading, onEdit, onDelete, isDeleting }) {
@@ -86,9 +86,15 @@ export default function GuruList({ guruList, isLoading, onEdit, onDelete, isDele
                     </Badge>
                   </div>
 
-                  <div className="flex items-center justify-center gap-2 text-gray-600 mb-6 bg-sky-50 py-3 px-4 rounded-xl">
-                    <Phone className="w-4 h-4 text-sky-600" />
-                    <span className="text-sm font-medium">{guru.no_telp}</span>
+                  <div className="space-y-2 mb-6">
+                    <div className="flex items-center justify-center gap-2 text-gray-600 bg-slate-50 py-2 px-4 rounded-xl">
+                      <CreditCard className="w-4 h-4 text-slate-600" />
+                      <span className="text-sm font-medium">{guru.nik_nip}</span>
+                    </div>
+                    <div className="flex items-center justify-center gap-2 text-gray-600 bg-sky-50 py-2 px-4 rounded-xl">
+                      <Phone className="w-4 h-4 text-sky-600" />
+                      <span className="text-sm font-medium">{guru.no_telp}</span>
+                    </div>
                   </div>
 
                   <div className="flex gap-3">

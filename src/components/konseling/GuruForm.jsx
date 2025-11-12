@@ -11,6 +11,7 @@ import { Save, X, Upload, Image, Camera } from "lucide-react";
 export default function GuruForm({ guru, onSubmit, onCancel, isLoading }) {
   const [formData, setFormData] = useState(
     guru || {
+      nik_nip: "",
       nama: "",
       no_telp: "",
       jabatan: "",
@@ -115,6 +116,20 @@ export default function GuruForm({ guru, onSubmit, onCancel, isLoading }) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
+                <Label htmlFor="nik_nip" className="text-gray-700 font-semibold text-base">
+                  NIK/NIP <span className="text-red-500">*</span>
+                </Label>
+                <Input
+                  id="nik_nip"
+                  value={formData.nik_nip}
+                  onChange={(e) => handleChange("nik_nip", e.target.value)}
+                  placeholder="Masukkan NIK atau NIP"
+                  required
+                  className="bg-white border-2 border-sky-200 focus:border-sky-500 h-12 text-base"
+                />
+              </div>
+
+              <div className="space-y-2">
                 <Label htmlFor="nama" className="text-gray-700 font-semibold text-base">
                   Nama Guru <span className="text-red-500">*</span>
                 </Label>
@@ -142,7 +157,7 @@ export default function GuruForm({ guru, onSubmit, onCancel, isLoading }) {
                 />
               </div>
 
-              <div className="space-y-2 md:col-span-2">
+              <div className="space-y-2">
                 <Label htmlFor="jabatan" className="text-gray-700 font-semibold text-base">
                   Jabatan <span className="text-red-500">*</span>
                 </Label>
