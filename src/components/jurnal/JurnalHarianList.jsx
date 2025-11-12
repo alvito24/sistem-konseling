@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Pencil, Trash2, User, BookText, Lock, Globe, Hash } from "lucide-react";
+import { Pencil, Trash2, BookText, Lock, Globe, User, Calendar, Hash, Heading } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { format } from "date-fns";
 
@@ -26,7 +26,7 @@ export default function JurnalHarianList({ jurnalList, isLoading, onEdit, onDele
             <div className="space-y-3">
               <Skeleton className="h-6 w-48" />
               <Skeleton className="h-4 w-32" />
-              <Skeleton className="h-4 w-40" />
+              <Skeleton className="h-4 w-full" />
             </div>
           </Card>
         ))}
@@ -74,7 +74,8 @@ export default function JurnalHarianList({ jurnalList, isLoading, onEdit, onDele
                             <Hash className="w-4 h-4" />
                             {jurnal.no_jurnal}
                           </p>
-                          <p className="text-sky-50 text-xs">
+                          <p className="text-sky-50 text-xs flex items-center gap-1">
+                            <Calendar className="w-3 h-3" />
                             {format(new Date(jurnal.created_date), 'dd MMM yyyy, HH:mm')}
                           </p>
                         </div>
@@ -87,16 +88,25 @@ export default function JurnalHarianList({ jurnalList, isLoading, onEdit, onDele
                   </div>
 
                   <div className="p-5">
-                    {/* Info Siswa */}
+                    {/* Student Info */}
+                    <div className="flex items-center gap-3 bg-gradient-to-r from-purple-50 to-pink-50 p-4 rounded-xl mb-4 border-2 border-purple-200">
+                      <div className="w-10 h-10 bg-purple-300 rounded-full flex items-center justify-center flex-shrink-0">
+                        <User className="w-5 h-5 text-white" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-xs text-gray-500 font-medium">Siswa</p>
+                        <p className="font-bold text-gray-900 truncate">{jurnal.nama_siswa}</p>
+                        <p className="text-sm text-gray-600">NIS: {jurnal.nis}</p>
+                      </div>
+                    </div>
+
+                    {/* Judul Jurnal */}
                     <div className="mb-4 pb-4 border-b-2 border-sky-100">
-                      <div className="flex items-center gap-3 bg-sky-50 p-3 rounded-xl">
-                        <div className="w-10 h-10 bg-gradient-to-br from-sky-400 to-sky-500 rounded-full flex items-center justify-center flex-shrink-0">
-                          <User className="w-5 h-5 text-white" />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <p className="text-xs text-gray-500 font-medium">Siswa</p>
-                          <p className="font-bold text-gray-900">{jurnal.nama_siswa}</p>
-                          <p className="text-xs text-gray-600">NIS: {jurnal.nis}</p>
+                      <div className="flex items-start gap-3 bg-gradient-to-r from-sky-50 to-blue-50 p-4 rounded-xl">
+                        <Heading className="w-6 h-6 text-sky-600 flex-shrink-0 mt-1" />
+                        <div className="flex-1">
+                          <p className="text-xs text-gray-500 font-medium mb-1">Judul Jurnal</p>
+                          <h4 className="font-bold text-lg text-gray-900 leading-tight">{jurnal.judul_jurnal}</h4>
                         </div>
                       </div>
                     </div>

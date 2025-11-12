@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
@@ -12,28 +12,40 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 
 const JENIS_JURNAL = ["Private", "Public"];
 
+// Generate unique No Jurnal
+const generateNoJurnal = () => {
+  const timestamp = Date.now();
+  const random = Math.floor(Math.random() * 1000);
+  return `JRN-${timestamp}-${random}`;
+};
+
 export default function JurnalHarianForm({ jurnal, siswaList, isLoadingSiswa, onSubmit, onCancel, isLoading }) {
   const [formData, setFormData] = useState(
     jurnal || {
       no_jurnal: "",
       nis: "",
       nama_siswa: "",
+      judul_jurnal: "",
       deskripsi: "",
-      jenis: "",
+      jenis: "Private",
     }
   );
   const [errorMessage, setErrorMessage] = useState("");
   const [validating, setValidating] = useState(false);
 
+  // Generate No Jurnal automatically when creating new jurnal
+  useEffect(() => {
+    if (!jurnal && !formData.no_jurnal) {
+      setFormData((prev) => ({ ...prev, no_jurnal: generateNoJurnal() }));
+    }
+  }, [jurnal]);
+
   const handleChange = (field, value) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
-    if (field === "no_jurnal") {
-      setErrorMessage("");
-    }
   };
 
-  const handleSiswaChange = (siswaId) => {
-    const selectedSiswa = siswaList.find((s) => s.id === siswaId);
+  const handleSiswaChange = (nis) => {
+    const selectedSiswa = siswaList.find(s => s.nis === nis);
     if (selectedSiswa) {
       setFormData((prev) => ({
         ...prev,
@@ -49,20 +61,6 @@ export default function JurnalHarianForm({ jurnal, siswaList, isLoadingSiswa, on
     setValidating(true);
 
     try {
-      // Check if No Jurnal already exists
-      const existingJurnal = await base44.entities.JurnalHarian.filter({ no_jurnal: formData.no_jurnal });
-      
-      // If editing, exclude current jurnal from duplicate check
-      const isDuplicate = jurnal 
-        ? existingJurnal.some(j => j.id !== jurnal.id)
-        : existingJurnal.length > 0;
-
-      if (isDuplicate) {
-        setErrorMessage(`No Jurnal "${formData.no_jurnal}" sudah terdaftar. Silakan gunakan nomor yang berbeda.`);
-        setValidating(false);
-        return;
-      }
-
       setValidating(false);
       onSubmit(formData);
     } catch (error) {
@@ -99,24 +97,31 @@ export default function JurnalHarianForm({ jurnal, siswaList, isLoadingSiswa, on
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <Label htmlFor="no_jurnal" className="text-gray-700 font-semibold text-base">
-                  No Jurnal <span className="text-red-500">*</span>
+                <Label htmlFor="siswa" className="text-gray-700 font-semibold text-base">
+                  Siswa <span className="text-red-500">*</span>
                 </Label>
-                <Input
-                  id="no_jurnal"
-                  value={formData.no_jurnal}
-                  onChange={(e) => handleChange("no_jurnal", e.target.value)}
-                  placeholder="Masukkan nomor jurnal"
+                <Select
+                  value={formData.nis}
+                  onValueChange={handleSiswaChange}
                   required
-                  className={`bg-white border-2 focus:border-sky-500 h-12 text-base ${
-                    errorMessage ? "border-red-300 focus:border-red-500" : "border-sky-200"
-                  }`}
-                />
+                  disabled={isLoadingSiswa}
+                >
+                  <SelectTrigger className="bg-white border-2 border-sky-200 focus:border-sky-500 h-12 text-base">
+                    <SelectValue placeholder={isLoadingSiswa ? "Memuat data siswa..." : "Pilih siswa"} />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {siswaList.map((siswa) => (
+                      <SelectItem key={siswa.nis} value={siswa.nis}>
+                        {siswa.nama} ({siswa.nis})
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="jenis" className="text-gray-700 font-semibold text-base">
-                  Jenis <span className="text-red-500">*</span>
+                  Jenis Jurnal <span className="text-red-500">*</span>
                 </Label>
                 <Select
                   value={formData.jenis}
@@ -137,31 +142,17 @@ export default function JurnalHarianForm({ jurnal, siswaList, isLoadingSiswa, on
               </div>
 
               <div className="space-y-2 md:col-span-2">
-                <Label htmlFor="siswa" className="text-gray-700 font-semibold text-base">
-                  Pilih Siswa <span className="text-red-500">*</span>
+                <Label htmlFor="judul_jurnal" className="text-gray-700 font-semibold text-base">
+                  Judul Jurnal <span className="text-red-500">*</span>
                 </Label>
-                <Select
-                  value={formData.nis}
-                  onValueChange={handleSiswaChange}
-                  disabled={isLoadingSiswa || jurnal}
+                <Input
+                  id="judul_jurnal"
+                  value={formData.judul_jurnal}
+                  onChange={(e) => handleChange("judul_jurnal", e.target.value)}
+                  placeholder="Masukkan judul jurnal harian"
                   required
-                >
-                  <SelectTrigger className="bg-white border-2 border-sky-200 focus:border-sky-500 h-12 text-base">
-                    <SelectValue placeholder={isLoadingSiswa ? "Memuat data siswa..." : "Pilih siswa"} />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {siswaList.map((siswa) => (
-                      <SelectItem key={siswa.id} value={siswa.nis}>
-                        {siswa.nis} - {siswa.nama} ({siswa.jurusan})
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                {jurnal && (
-                  <p className="text-sm text-gray-500 italic">
-                    Siswa tidak dapat diubah saat edit jurnal
-                  </p>
-                )}
+                  className="bg-white border-2 border-sky-200 focus:border-sky-500 h-12 text-base"
+                />
               </div>
 
               <div className="space-y-2 md:col-span-2">
@@ -192,7 +183,7 @@ export default function JurnalHarianForm({ jurnal, siswaList, isLoadingSiswa, on
               </Button>
               <Button
                 type="submit"
-                disabled={isLoading || isLoadingSiswa || validating}
+                disabled={isLoading || validating}
                 className="px-6 py-3 h-12 text-base font-semibold bg-gradient-to-r from-sky-400 to-gray-400 hover:from-sky-500 hover:to-gray-500 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
               >
                 <Save className="w-5 h-5 mr-2" />
