@@ -8,6 +8,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Save, X, CalendarDays } from "lucide-react";
 
 const HARI = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+const SESI_KONSELING = [
+  "Sesi 1 : 08.00-09.00",
+  "Sesi 2 : 09.00-10.00",
+  "Sesi 3 : 10.00-11.00",
+  "Sesi 4 : 11.00-12.00",
+  "Sesi 5 : 13.00-14.00",
+  "Sesi 6 : 14.00-15.00"
+];
 
 export default function JadwalForm({ jadwal, guruList, isLoadingGuru, onSubmit, onCancel, isLoading }) {
   const [formData, setFormData] = useState(
@@ -104,14 +112,22 @@ export default function JadwalForm({ jadwal, guruList, isLoadingGuru, onSubmit, 
                 <Label htmlFor="jam" className="text-gray-700 font-semibold text-base">
                   Jam Konseling/Sesi <span className="text-red-500">*</span>
                 </Label>
-                <Input
-                  id="jam"
+                <Select
                   value={formData.jam_konseling}
-                  onChange={(e) => handleChange("jam_konseling", e.target.value)}
-                  placeholder="Contoh: 08:00-09:00 atau Sesi 1"
+                  onValueChange={(value) => handleChange("jam_konseling", value)}
                   required
-                  className="bg-white border-2 border-sky-200 focus:border-sky-500 h-12 text-base"
-                />
+                >
+                  <SelectTrigger className="bg-white border-2 border-sky-200 focus:border-sky-500 h-12 text-base">
+                    <SelectValue placeholder="Pilih sesi konseling" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {SESI_KONSELING.map((sesi) => (
+                      <SelectItem key={sesi} value={sesi}>
+                        {sesi}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
 
               <div className="space-y-2 md:col-span-2">
