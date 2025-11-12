@@ -6,7 +6,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Save, X, Upload, FileText, Image as ImageIcon, Video, Youtube, AlertCircle, Link as LinkIcon } from "lucide-react";
+import { Progress } from "@/components/ui/progress";
+import { Save, X, Upload, FileText, Image as ImageIcon, Video, Youtube, AlertCircle, Link as LinkIcon, CheckCircle } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 
 const TIPE_FILE = ["PDF", "Image", "Video", "YouTube"];
@@ -30,6 +31,7 @@ export default function MateriKonselingForm({ materi, onSubmit, onCancel, isLoad
     }
   );
   const [uploading, setUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
   const [errorMessage, setErrorMessage] = useState("");
   const [validating, setValidating] = useState(false);
   const [youtubeLink, setYoutubeLink] = useState(materi?.tipe_file === "YouTube" ? materi.file_url : "");
@@ -70,20 +72,43 @@ export default function MateriKonselingForm({ materi, onSubmit, onCancel, isLoad
     }
 
     setUploading(true);
+    setUploadProgress(0);
+
+    // Simulate progress animation
+    const progressInterval = setInterval(() => {
+      setUploadProgress((prev) => {
+        if (prev >= 90) {
+          clearInterval(progressInterval);
+          return 90;
+        }
+        return prev + 10;
+      });
+    }, 200);
+
     try {
       const { file_url } = await base44.integrations.Core.UploadFile({ file });
-      setFormData((prev) => ({
-        ...prev,
-        file_url: file_url,
-        tipe_file: tipeFile,
-        nama_file: file.name,
-      }));
-      // Clear YouTube link when file is uploaded
-      setYoutubeLink("");
+      
+      clearInterval(progressInterval);
+      setUploadProgress(100);
+      
+      setTimeout(() => {
+        setFormData((prev) => ({
+          ...prev,
+          file_url: file_url,
+          tipe_file: tipeFile,
+          nama_file: file.name,
+        }));
+        // Clear YouTube link when file is uploaded
+        setYoutubeLink("");
+        setUploading(false);
+        setUploadProgress(0);
+      }, 500);
     } catch (error) {
+      clearInterval(progressInterval);
+      setUploading(false);
+      setUploadProgress(0);
       alert("Gagal mengupload file. Silakan coba lagi.");
     }
-    setUploading(false);
   };
 
   const handleYoutubeLink = (link) => {
@@ -188,20 +213,60 @@ export default function MateriKonselingForm({ materi, onSubmit, onCancel, isLoad
             <div className="border-2 border-sky-200 rounded-xl p-6 bg-gradient-to-br from-sky-50/50 to-white">
               <div className="flex flex-col items-center gap-4">
                 <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-sky-100 to-gray-200 flex items-center justify-center border-4 border-sky-300 shadow-lg">
-                  {getFileIcon()}
+                  {uploading ? (
+                    <motion.div
+                      animate={{ rotate: 360 }}
+                      transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                    >
+                      <Upload className="w-12 h-12 text-sky-600" />
+                    </motion.div>
+                  ) : uploadProgress === 100 ? (
+                    <CheckCircle className="w-12 h-12 text-green-500" />
+                  ) : (
+                    getFileIcon()
+                  )}
                 </div>
                 
-                {formData.nama_file && (
-                  <div className="text-center">
+                {/* Upload Progress Bar */}
+                {uploading && (
+                  <motion.div 
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="w-full space-y-2"
+                  >
+                    <Progress value={uploadProgress} className="h-3" />
+                    <div className="flex justify-between items-center">
+                      <p className="text-sm font-semibold text-sky-600 animate-pulse">
+                        Mengupload file...
+                      </p>
+                      <p className="text-sm font-bold text-sky-700">
+                        {uploadProgress}%
+                      </p>
+                    </div>
+                  </motion.div>
+                )}
+
+                {formData.nama_file && !uploading && (
+                  <motion.div 
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    className="text-center bg-green-50 border-2 border-green-300 rounded-lg p-3 w-full"
+                  >
+                    <div className="flex items-center justify-center gap-2 mb-1">
+                      <CheckCircle className="w-4 h-4 text-green-600" />
+                      <p className="text-sm font-semibold text-green-700">File berhasil diupload</p>
+                    </div>
                     <p className="text-sm font-semibold text-gray-700">{formData.nama_file}</p>
                     <p className="text-xs text-gray-500">Tipe: {formData.tipe_file}</p>
-                  </div>
+                  </motion.div>
                 )}
                 
                 <div className="text-center w-full">
                   <Label 
                     htmlFor="file_materi" 
-                    className="cursor-pointer inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-sky-400 to-gray-400 text-white font-semibold rounded-xl hover:from-sky-500 hover:to-gray-500 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"
+                    className={`cursor-pointer inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-sky-400 to-gray-400 text-white font-semibold rounded-xl hover:from-sky-500 hover:to-gray-500 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 ${
+                      uploading ? 'opacity-50 cursor-not-allowed' : ''
+                    }`}
                   >
                     <Upload className="w-5 h-5" />
                     {uploading ? "Mengupload..." : formData.file_url && formData.tipe_file !== "YouTube" ? "Ganti File" : "Upload File"}
