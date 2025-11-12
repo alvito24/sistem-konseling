@@ -1,9 +1,10 @@
 import React, { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Users, Calendar, Star, BookOpen } from "lucide-react";
+import { Users, Calendar, Star, BookOpen, GraduationCap } from "lucide-react";
 import GuruManagement from "../components/konseling/GuruManagement";
 import JadwalManagement from "../components/konseling/JadwalManagement";
 import BookingManagement from "../components/booking/BookingManagement";
+import SiswaManagement from "../components/siswa/SiswaManagement";
 
 export default function Home() {
   return (
@@ -20,20 +21,28 @@ export default function Home() {
           Kelola Jadwal Konseling
         </h2>
         <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-          Atur data guru, jadwal konseling, dan booking konseling dengan mudah, cepat, dan efisien
+          Atur data siswa, guru, jadwal konseling, dan booking konseling dengan mudah, cepat, dan efisien
         </p>
       </div>
 
       {/* Main Tabs */}
-      <Tabs defaultValue="guru" className="w-full">
+      <Tabs defaultValue="siswa" className="w-full">
         <div className="flex justify-center mb-10">
-          <TabsList className="grid w-full max-w-2xl grid-cols-3 h-16 bg-white shadow-xl rounded-2xl p-2 border-2 border-sky-200">
+          <TabsList className="grid w-full max-w-3xl grid-cols-4 h-16 bg-white shadow-xl rounded-2xl p-2 border-2 border-sky-200">
+            <TabsTrigger 
+              value="siswa" 
+              className="flex items-center gap-2 rounded-xl text-sm md:text-base font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-400 data-[state=active]:to-purple-500 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300"
+            >
+              <GraduationCap className="w-5 h-5" />
+              <span className="hidden sm:inline">Siswa</span>
+              <span className="sm:hidden">Siswa</span>
+            </TabsTrigger>
             <TabsTrigger 
               value="guru" 
               className="flex items-center gap-2 rounded-xl text-sm md:text-base font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-sky-400 data-[state=active]:to-sky-500 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300"
             >
               <Users className="w-5 h-5" />
-              <span className="hidden sm:inline">Data Guru</span>
+              <span className="hidden sm:inline">Guru</span>
               <span className="sm:hidden">Guru</span>
             </TabsTrigger>
             <TabsTrigger 
@@ -54,6 +63,10 @@ export default function Home() {
             </TabsTrigger>
           </TabsList>
         </div>
+
+        <TabsContent value="siswa">
+          <SiswaManagement />
+        </TabsContent>
 
         <TabsContent value="guru">
           <GuruManagement />
