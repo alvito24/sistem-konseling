@@ -1,11 +1,12 @@
 import React, { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Users, Calendar, Star, BookOpen, GraduationCap, BookText } from "lucide-react";
+import { Users, Calendar, Star, BookOpen, GraduationCap, BookText, FolderOpen } from "lucide-react";
 import GuruManagement from "../components/konseling/GuruManagement";
 import JadwalManagement from "../components/konseling/JadwalManagement";
 import BookingManagement from "../components/booking/BookingManagement";
 import SiswaManagement from "../components/siswa/SiswaManagement";
 import JurnalHarianManagement from "../components/jurnal/JurnalHarianManagement";
+import MateriKonselingManagement from "../components/materi/MateriKonselingManagement";
 
 export default function Home() {
   return (
@@ -22,14 +23,14 @@ export default function Home() {
           Kelola Jadwal Konseling
         </h2>
         <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-          Atur data siswa, guru, jadwal konseling, booking konseling, dan jurnal harian dengan mudah, cepat, dan efisien
+          Atur data siswa, guru, jadwal konseling, booking konseling, jurnal harian, dan bank materi dengan mudah, cepat, dan efisien
         </p>
       </div>
 
       {/* Main Tabs */}
       <Tabs defaultValue="siswa" className="w-full">
         <div className="flex justify-center mb-10">
-          <TabsList className="grid w-full max-w-4xl grid-cols-5 h-16 bg-white shadow-xl rounded-2xl p-2 border-2 border-sky-200">
+          <TabsList className="grid w-full max-w-5xl grid-cols-6 h-16 bg-white shadow-xl rounded-2xl p-2 border-2 border-sky-200">
             <TabsTrigger 
               value="siswa" 
               className="flex items-center gap-2 rounded-xl text-xs md:text-base font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-400 data-[state=active]:to-purple-500 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300"
@@ -65,6 +66,13 @@ export default function Home() {
               <BookText className="w-5 h-5" />
               <span className="hidden sm:inline">Jurnal</span>
             </TabsTrigger>
+            <TabsTrigger 
+              value="materi"
+              className="flex items-center gap-2 rounded-xl text-xs md:text-base font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-emerald-400 data-[state=active]:to-teal-400 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300"
+            >
+              <FolderOpen className="w-5 h-5" />
+              <span className="hidden sm:inline">Materi</span>
+            </TabsTrigger>
           </TabsList>
         </div>
 
@@ -86,6 +94,10 @@ export default function Home() {
 
         <TabsContent value="jurnal">
           <JurnalHarianManagement />
+        </TabsContent>
+
+        <TabsContent value="materi">
+          <MateriKonselingManagement />
         </TabsContent>
       </Tabs>
     </div>
