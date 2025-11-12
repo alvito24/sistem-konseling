@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { createPageUrl } from "./pages/utils";
+import { createPageUrl } from "@/utils";
 import { GraduationCap, Sparkles, MessageSquare, Home } from "lucide-react";
 
 export default function Layout({ children, currentPageName }) {
