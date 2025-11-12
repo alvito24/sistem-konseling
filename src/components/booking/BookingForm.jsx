@@ -29,7 +29,7 @@ const STATUS_MASALAH = [
   "Batal"
 ];
 
-export default function BookingForm({ booking, jadwalList, isLoadingJadwal, onSubmit, onCancel, isLoading }) {
+export default function BookingForm({ booking, jadwalList, isLoadingJadwal, siswaList, isLoadingSiswa, onSubmit, onCancel, isLoading }) {
   const [formData, setFormData] = useState(
     booking || {
       id_jadwal_konseling: "",
@@ -38,7 +38,7 @@ export default function BookingForm({ booking, jadwalList, isLoadingJadwal, onSu
       no_ruang: "",
       nama_guru: "",
       nis: "",
-      nik_nip: "",
+      nama_siswa: "",
       tgl_konseling: "",
       kategori_permasalahan: "",
       deskripsi_masalah: "",
@@ -61,6 +61,17 @@ export default function BookingForm({ booking, jadwalList, isLoadingJadwal, onSu
         jam_konseling: selectedJadwal.jam_konseling,
         no_ruang: selectedJadwal.no_ruang,
         nama_guru: selectedJadwal.nama_guru,
+      }));
+    }
+  };
+
+  const handleSiswaChange = (siswaId) => {
+    const selectedSiswa = siswaList.find((s) => s.id === siswaId);
+    if (selectedSiswa) {
+      setFormData((prev) => ({
+        ...prev,
+        nis: selectedSiswa.nis,
+        nama_siswa: selectedSiswa.nama,
       }));
     }
   };
@@ -116,32 +127,33 @@ export default function BookingForm({ booking, jadwalList, isLoadingJadwal, onSu
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <Label htmlFor="nis" className="text-gray-700 font-semibold text-base">
-                  NIS Siswa <span className="text-red-500">*</span>
+              {/* Pilih Siswa */}
+              <div className="space-y-2 md:col-span-2">
+                <Label htmlFor="siswa" className="text-gray-700 font-semibold text-base">
+                  Pilih Siswa <span className="text-red-500">*</span>
                 </Label>
-                <Input
-                  id="nis"
+                <Select
                   value={formData.nis}
-                  onChange={(e) => handleChange("nis", e.target.value)}
-                  placeholder="Masukkan NIS siswa"
+                  onValueChange={handleSiswaChange}
+                  disabled={isLoadingSiswa || booking}
                   required
-                  className="bg-white border-2 border-sky-200 focus:border-sky-500 h-12 text-base"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="nik_nip" className="text-gray-700 font-semibold text-base">
-                  NIK/NIP <span className="text-red-500">*</span>
-                </Label>
-                <Input
-                  id="nik_nip"
-                  value={formData.nik_nip}
-                  onChange={(e) => handleChange("nik_nip", e.target.value)}
-                  placeholder="Masukkan NIK/NIP"
-                  required
-                  className="bg-white border-2 border-sky-200 focus:border-sky-500 h-12 text-base"
-                />
+                >
+                  <SelectTrigger className="bg-white border-2 border-sky-200 focus:border-sky-500 h-12 text-base">
+                    <SelectValue placeholder={isLoadingSiswa ? "Memuat data siswa..." : "Pilih siswa"} />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {siswaList.map((siswa) => (
+                      <SelectItem key={siswa.id} value={siswa.nis}>
+                        {siswa.nis} - {siswa.nama} ({siswa.kelas})
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                {booking && (
+                  <p className="text-sm text-gray-500 italic">
+                    Siswa tidak dapat diubah saat edit booking
+                  </p>
+                )}
               </div>
 
               <div className="space-y-2">
@@ -254,7 +266,7 @@ export default function BookingForm({ booking, jadwalList, isLoadingJadwal, onSu
               </Button>
               <Button
                 type="submit"
-                disabled={isLoading || isLoadingJadwal}
+                disabled={isLoading || isLoadingJadwal || isLoadingSiswa}
                 className="px-6 py-3 h-12 text-base font-semibold bg-gradient-to-r from-sky-400 to-gray-400 hover:from-sky-500 hover:to-gray-500 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
               >
                 <Save className="w-5 h-5 mr-2" />

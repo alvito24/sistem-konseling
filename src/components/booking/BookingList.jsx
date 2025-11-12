@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Pencil, Trash2, Calendar, Clock, MapPin, User, FileText, CheckCircle } from "lucide-react";
+import { Pencil, Trash2, Calendar, Clock, MapPin, User, FileText, CheckCircle, GraduationCap } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { format } from "date-fns";
 
@@ -70,11 +70,11 @@ export default function BookingList({ bookingList, isLoading, onEdit, onDelete, 
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 bg-white/90 rounded-full flex items-center justify-center">
-                        <User className="w-5 h-5 text-sky-600" />
+                        <GraduationCap className="w-5 h-5 text-sky-600" />
                       </div>
                       <div>
-                        <p className="text-white font-bold text-sm">NIS: {booking.nis}</p>
-                        <p className="text-sky-50 text-xs">NIK/NIP: {booking.nik_nip}</p>
+                        <p className="text-white font-bold">{booking.nama_siswa}</p>
+                        <p className="text-sky-50 text-xs">NIS: {booking.nis}</p>
                       </div>
                     </div>
                     <Badge className={`${STATUS_COLORS[booking.status_masalah]} border-2 font-bold`}>

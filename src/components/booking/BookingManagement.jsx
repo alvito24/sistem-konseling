@@ -27,6 +27,13 @@ export default function BookingManagement() {
     initialData: [],
   });
 
+  // Fetch all siswa
+  const { data: siswaList, isLoading: isLoadingSiswa } = useQuery({
+    queryKey: ['siswa'],
+    queryFn: () => base44.entities.Siswa.list('nama'),
+    initialData: [],
+  });
+
   // Filter jadwal yang belum dibooking (status_masalah == null)
   // Cek jadwal yang sudah dibooking dengan status selain "Batal"
   const bookedJadwalIds = bookingList
@@ -119,6 +126,8 @@ export default function BookingManagement() {
                 booking={editingBooking}
                 jadwalList={availableJadwalList}
                 isLoadingJadwal={isLoadingJadwal}
+                siswaList={siswaList}
+                isLoadingSiswa={isLoadingSiswa}
                 onSubmit={handleSubmit}
                 onCancel={handleCancel}
                 isLoading={createMutation.isPending || updateMutation.isPending}
