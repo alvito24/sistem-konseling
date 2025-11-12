@@ -25,8 +25,11 @@ export default function ForumDiskusi() {
     initialData: [],
   });
 
+  // Filter hanya diskusi dengan status Aktif
+  const activeDiskusiList = diskusiList.filter(diskusi => diskusi.status === "Aktif");
+
   // Filter diskusi berdasarkan search
-  const filteredDiskusi = diskusiList.filter(diskusi =>
+  const filteredDiskusi = activeDiskusiList.filter(diskusi =>
     diskusi.judul.toLowerCase().includes(searchQuery.toLowerCase()) ||
     diskusi.deskripsi.toLowerCase().includes(searchQuery.toLowerCase())
   );
@@ -86,10 +89,10 @@ export default function ForumDiskusi() {
             <MessageSquare className="w-12 h-12 text-sky-500" />
           </div>
           <p className="text-gray-600 text-xl font-semibold mb-2">
-            {searchQuery ? "Tidak ada diskusi yang ditemukan" : "Belum ada diskusi"}
+            {searchQuery ? "Tidak ada diskusi yang ditemukan" : "Belum ada diskusi aktif"}
           </p>
           <p className="text-gray-500">
-            {searchQuery ? "Coba kata kunci lain" : "Diskusi akan muncul di sini"}
+            {searchQuery ? "Coba kata kunci lain" : "Diskusi aktif akan muncul di sini"}
           </p>
         </div>
       ) : (
