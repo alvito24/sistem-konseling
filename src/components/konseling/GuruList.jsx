@@ -26,8 +26,8 @@ export default function GuruList({ guruList, isLoading, onEdit, onDelete, isDele
   if (!guruList || guruList.length === 0) {
     return (
       <div className="text-center py-16">
-        <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center">
-          <User className="w-12 h-12 text-blue-500" />
+        <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-sky-100 to-gray-200 rounded-full flex items-center justify-center">
+          <User className="w-12 h-12 text-sky-500" />
         </div>
         <p className="text-gray-600 text-xl font-semibold mb-2">Belum ada data guru</p>
         <p className="text-gray-500">Klik tombol "Tambah Guru" untuk menambahkan data</p>
@@ -47,10 +47,10 @@ export default function GuruList({ guruList, isLoading, onEdit, onDelete, isDele
               exit={{ opacity: 0, scale: 0.9, y: -20 }}
               transition={{ duration: 0.3, delay: index * 0.05 }}
             >
-              <Card className="overflow-hidden hover:shadow-2xl transition-all duration-300 border-2 border-blue-200 bg-white transform hover:-translate-y-2">
+              <Card className="overflow-hidden hover:shadow-2xl transition-all duration-300 border-2 border-sky-200 bg-white transform hover:-translate-y-2">
                 {/* Header with gradient */}
-                <div className="h-20 bg-gradient-to-r from-blue-500 to-indigo-600 relative">
-                  <div className="absolute inset-0 bg-black/10"></div>
+                <div className="h-20 bg-gradient-to-r from-sky-300 to-gray-300 relative">
+                  <div className="absolute inset-0 bg-black/5"></div>
                 </div>
 
                 <div className="p-6 -mt-12 relative">
@@ -60,10 +60,10 @@ export default function GuruList({ guruList, isLoading, onEdit, onDelete, isDele
                       <img 
                         src={guru.foto_url} 
                         alt={guru.nama}
-                        className="w-24 h-24 rounded-full object-cover border-4 border-white shadow-xl ring-4 ring-blue-200"
+                        className="w-24 h-24 rounded-full object-cover border-4 border-white shadow-xl ring-4 ring-sky-200"
                       />
                     ) : (
-                      <div className="w-24 h-24 rounded-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center border-4 border-white shadow-xl ring-4 ring-blue-200">
+                      <div className="w-24 h-24 rounded-full bg-gradient-to-br from-sky-300 to-gray-400 flex items-center justify-center border-4 border-white shadow-xl ring-4 ring-sky-200">
                         <User className="w-12 h-12 text-white" />
                       </div>
                     )}
@@ -77,8 +77,8 @@ export default function GuruList({ guruList, isLoading, onEdit, onDelete, isDele
                     <Badge 
                       className={`${
                         guru.jabatan === "Guru BK" 
-                          ? "bg-gradient-to-r from-purple-500 to-purple-600 text-white" 
-                          : "bg-gradient-to-r from-blue-500 to-blue-600 text-white"
+                          ? "bg-gradient-to-r from-sky-400 to-sky-500 text-white" 
+                          : "bg-gradient-to-r from-gray-400 to-gray-500 text-white"
                       } border-0 text-sm py-1 px-3 shadow-md`}
                     >
                       <Award className="w-4 h-4 mr-1" />
@@ -86,8 +86,8 @@ export default function GuruList({ guruList, isLoading, onEdit, onDelete, isDele
                     </Badge>
                   </div>
 
-                  <div className="flex items-center justify-center gap-2 text-gray-600 mb-6 bg-blue-50 py-3 px-4 rounded-xl">
-                    <Phone className="w-4 h-4 text-blue-600" />
+                  <div className="flex items-center justify-center gap-2 text-gray-600 mb-6 bg-sky-50 py-3 px-4 rounded-xl">
+                    <Phone className="w-4 h-4 text-sky-600" />
                     <span className="text-sm font-medium">{guru.no_telp}</span>
                   </div>
 
@@ -96,7 +96,7 @@ export default function GuruList({ guruList, isLoading, onEdit, onDelete, isDele
                       variant="outline"
                       size="sm"
                       onClick={() => onEdit(guru)}
-                      className="flex-1 border-2 border-blue-300 hover:bg-blue-600 hover:text-white hover:border-blue-600 font-semibold transition-all duration-300"
+                      className="flex-1 border-2 border-sky-300 hover:bg-sky-400 hover:text-white hover:border-sky-400 font-semibold transition-all duration-300"
                     >
                       <Pencil className="w-4 h-4 mr-2" />
                       Edit

@@ -45,14 +45,14 @@ export default function JadwalForm({ jadwal, guruList, isLoadingGuru, onSubmit, 
       exit={{ opacity: 0, y: -20 }}
       className="mb-8"
     >
-      <Card className="border-2 border-blue-300 shadow-xl overflow-hidden">
-        <div className="bg-gradient-to-r from-blue-100 to-indigo-100 p-6 border-b-2 border-blue-300">
-          <h3 className="text-xl font-bold text-blue-900 flex items-center gap-2">
+      <Card className="border-2 border-sky-300 shadow-xl overflow-hidden">
+        <div className="bg-gradient-to-r from-sky-200 via-gray-200 to-slate-200 p-6 border-b-2 border-sky-300">
+          <h3 className="text-xl font-bold text-gray-800 flex items-center gap-2">
             <CalendarDays className="w-6 h-6" />
             {jadwal ? "Edit Jadwal Konseling" : "Tambah Jadwal Konseling Baru"}
           </h3>
         </div>
-        <CardContent className="p-6 md:p-8 bg-gradient-to-br from-white to-blue-50/30">
+        <CardContent className="p-6 md:p-8 bg-gradient-to-br from-white to-sky-50/30">
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2 md:col-span-2">
@@ -65,7 +65,7 @@ export default function JadwalForm({ jadwal, guruList, isLoadingGuru, onSubmit, 
                   disabled={isLoadingGuru}
                   required
                 >
-                  <SelectTrigger className="bg-white border-2 border-blue-200 focus:border-blue-500 h-12 text-base">
+                  <SelectTrigger className="bg-white border-2 border-sky-200 focus:border-sky-500 h-12 text-base">
                     <SelectValue placeholder={isLoadingGuru ? "Memuat data guru..." : "Pilih guru"} />
                   </SelectTrigger>
                   <SelectContent>
@@ -87,7 +87,7 @@ export default function JadwalForm({ jadwal, guruList, isLoadingGuru, onSubmit, 
                   onValueChange={(value) => handleChange("hari_konseling", value)}
                   required
                 >
-                  <SelectTrigger className="bg-white border-2 border-blue-200 focus:border-blue-500 h-12 text-base">
+                  <SelectTrigger className="bg-white border-2 border-sky-200 focus:border-sky-500 h-12 text-base">
                     <SelectValue placeholder="Pilih hari" />
                   </SelectTrigger>
                   <SelectContent>
@@ -110,7 +110,7 @@ export default function JadwalForm({ jadwal, guruList, isLoadingGuru, onSubmit, 
                   onChange={(e) => handleChange("jam_konseling", e.target.value)}
                   placeholder="Contoh: 08:00-09:00 atau Sesi 1"
                   required
-                  className="bg-white border-2 border-blue-200 focus:border-blue-500 h-12 text-base"
+                  className="bg-white border-2 border-sky-200 focus:border-sky-500 h-12 text-base"
                 />
               </div>
 
@@ -124,12 +124,12 @@ export default function JadwalForm({ jadwal, guruList, isLoadingGuru, onSubmit, 
                   onChange={(e) => handleChange("no_ruang", e.target.value)}
                   placeholder="Contoh: R.101 atau Ruang BK"
                   required
-                  className="bg-white border-2 border-blue-200 focus:border-blue-500 h-12 text-base"
+                  className="bg-white border-2 border-sky-200 focus:border-sky-500 h-12 text-base"
                 />
               </div>
             </div>
 
-            <div className="flex justify-end gap-4 pt-6 border-t-2 border-blue-200">
+            <div className="flex justify-end gap-4 pt-6 border-t-2 border-sky-200">
               <Button
                 type="button"
                 variant="outline"
@@ -143,7 +143,7 @@ export default function JadwalForm({ jadwal, guruList, isLoadingGuru, onSubmit, 
               <Button
                 type="submit"
                 disabled={isLoading || isLoadingGuru}
-                className="px-6 py-3 h-12 text-base font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
+                className="px-6 py-3 h-12 text-base font-semibold bg-gradient-to-r from-sky-400 to-gray-400 hover:from-sky-500 hover:to-gray-500 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
               >
                 <Save className="w-5 h-5 mr-2" />
                 {isLoading ? "Menyimpan..." : jadwal ? "Update Jadwal" : "Simpan Jadwal"}

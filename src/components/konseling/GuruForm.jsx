@@ -61,20 +61,20 @@ export default function GuruForm({ guru, onSubmit, onCancel, isLoading }) {
       exit={{ opacity: 0, y: -20 }}
       className="mb-8"
     >
-      <Card className="border-2 border-blue-300 shadow-xl overflow-hidden">
-        <div className="bg-gradient-to-r from-blue-100 to-indigo-100 p-6 border-b-2 border-blue-300">
-          <h3 className="text-xl font-bold text-blue-900 flex items-center gap-2">
+      <Card className="border-2 border-sky-300 shadow-xl overflow-hidden">
+        <div className="bg-gradient-to-r from-sky-200 via-gray-200 to-slate-200 p-6 border-b-2 border-sky-300">
+          <h3 className="text-xl font-bold text-gray-800 flex items-center gap-2">
             <Camera className="w-6 h-6" />
             {guru ? "Edit Data Guru" : "Tambah Data Guru Baru"}
           </h3>
         </div>
-        <CardContent className="p-6 md:p-8 bg-gradient-to-br from-white to-blue-50/30">
+        <CardContent className="p-6 md:p-8 bg-gradient-to-br from-white to-sky-50/30">
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Foto Upload Section */}
-            <div className="flex flex-col items-center gap-4 pb-6 border-b-2 border-blue-200">
+            <div className="flex flex-col items-center gap-4 pb-6 border-b-2 border-sky-200">
               <div className="relative group">
                 {previewUrl ? (
-                  <div className="w-36 h-36 rounded-full overflow-hidden border-4 border-blue-400 shadow-2xl ring-4 ring-blue-200 group-hover:scale-105 transition-transform duration-300">
+                  <div className="w-36 h-36 rounded-full overflow-hidden border-4 border-sky-400 shadow-2xl ring-4 ring-sky-200 group-hover:scale-105 transition-transform duration-300">
                     <img 
                       src={previewUrl} 
                       alt="Preview" 
@@ -82,11 +82,11 @@ export default function GuruForm({ guru, onSubmit, onCancel, isLoading }) {
                     />
                   </div>
                 ) : (
-                  <div className="w-36 h-36 rounded-full bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center border-4 border-blue-400 shadow-xl group-hover:scale-105 transition-transform duration-300">
-                    <Image className="w-16 h-16 text-blue-500" />
+                  <div className="w-36 h-36 rounded-full bg-gradient-to-br from-sky-100 to-gray-200 flex items-center justify-center border-4 border-sky-400 shadow-xl group-hover:scale-105 transition-transform duration-300">
+                    <Image className="w-16 h-16 text-sky-500" />
                   </div>
                 )}
-                <div className="absolute bottom-2 right-2 w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center shadow-lg ring-4 ring-white">
+                <div className="absolute bottom-2 right-2 w-10 h-10 bg-sky-500 rounded-full flex items-center justify-center shadow-lg ring-4 ring-white">
                   <Camera className="w-5 h-5 text-white" />
                 </div>
               </div>
@@ -94,7 +94,7 @@ export default function GuruForm({ guru, onSubmit, onCancel, isLoading }) {
               <div className="text-center">
                 <Label 
                   htmlFor="foto" 
-                  className="cursor-pointer inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"
+                  className="cursor-pointer inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-sky-400 to-gray-400 text-white font-semibold rounded-xl hover:from-sky-500 hover:to-gray-500 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"
                 >
                   <Upload className="w-5 h-5" />
                   {uploading ? "Mengupload..." : previewUrl ? "Ganti Foto" : "Upload Foto"}
@@ -124,7 +124,7 @@ export default function GuruForm({ guru, onSubmit, onCancel, isLoading }) {
                   onChange={(e) => handleChange("nama", e.target.value)}
                   placeholder="Masukkan nama lengkap"
                   required
-                  className="bg-white border-2 border-blue-200 focus:border-blue-500 h-12 text-base"
+                  className="bg-white border-2 border-sky-200 focus:border-sky-500 h-12 text-base"
                 />
               </div>
 
@@ -138,7 +138,7 @@ export default function GuruForm({ guru, onSubmit, onCancel, isLoading }) {
                   onChange={(e) => handleChange("no_telp", e.target.value)}
                   placeholder="Contoh: 081234567890"
                   required
-                  className="bg-white border-2 border-blue-200 focus:border-blue-500 h-12 text-base"
+                  className="bg-white border-2 border-sky-200 focus:border-sky-500 h-12 text-base"
                 />
               </div>
 
@@ -151,7 +151,7 @@ export default function GuruForm({ guru, onSubmit, onCancel, isLoading }) {
                   onValueChange={(value) => handleChange("jabatan", value)}
                   required
                 >
-                  <SelectTrigger className="bg-white border-2 border-blue-200 focus:border-blue-500 h-12 text-base">
+                  <SelectTrigger className="bg-white border-2 border-sky-200 focus:border-sky-500 h-12 text-base">
                     <SelectValue placeholder="Pilih jabatan" />
                   </SelectTrigger>
                   <SelectContent>
@@ -162,7 +162,7 @@ export default function GuruForm({ guru, onSubmit, onCancel, isLoading }) {
               </div>
             </div>
 
-            <div className="flex justify-end gap-4 pt-6 border-t-2 border-blue-200">
+            <div className="flex justify-end gap-4 pt-6 border-t-2 border-sky-200">
               <Button
                 type="button"
                 variant="outline"
@@ -176,7 +176,7 @@ export default function GuruForm({ guru, onSubmit, onCancel, isLoading }) {
               <Button
                 type="submit"
                 disabled={isLoading || uploading}
-                className="px-6 py-3 h-12 text-base font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
+                className="px-6 py-3 h-12 text-base font-semibold bg-gradient-to-r from-sky-400 to-gray-400 hover:from-sky-500 hover:to-gray-500 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
               >
                 <Save className="w-5 h-5 mr-2" />
                 {isLoading ? "Menyimpan..." : guru ? "Update Data" : "Simpan Data"}

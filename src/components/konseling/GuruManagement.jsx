@@ -71,7 +71,7 @@ export default function GuruManagement() {
   return (
     <div className="space-y-6">
       <Card className="shadow-2xl border-0 bg-white/90 backdrop-blur-sm overflow-hidden">
-        <CardHeader className="bg-gradient-to-r from-blue-600 to-indigo-600 border-b-4 border-blue-700">
+        <CardHeader className="bg-gradient-to-r from-sky-400 via-sky-300 to-gray-400 border-b-4 border-sky-500">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <CardTitle className="text-2xl md:text-3xl font-bold text-white flex items-center gap-3">
               <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">
@@ -81,7 +81,7 @@ export default function GuruManagement() {
             </CardTitle>
             <Button
               onClick={() => setShowForm(!showForm)}
-              className="w-full sm:w-auto bg-white text-blue-700 hover:bg-blue-50 shadow-lg font-semibold transform hover:scale-105 transition-all duration-300"
+              className="w-full sm:w-auto bg-white text-sky-700 hover:bg-sky-50 shadow-lg font-semibold transform hover:scale-105 transition-all duration-300"
             >
               <Plus className="w-5 h-5 mr-2" />
               Tambah Guru
