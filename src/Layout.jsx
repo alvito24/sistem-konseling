@@ -24,7 +24,7 @@ export default function Layout({ children }) {
               </div>
               <div>
                 <h1 className="text-2xl md:text-3xl font-bold text-white flex items-center gap-2">
-                  Sistem Konseling
+                  Aplikasi Hati dan Layar Bersatu
                   <Sparkles className="w-6 h-6 text-yellow-300 animate-pulse" />
                 </h1>
                 <p className="text-sm text-sky-50">Manajemen Jadwal Konseling Sekolah</p>
