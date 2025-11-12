@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Pencil, Trash2, FileText, Image as ImageIcon, Video, Youtube, Download, ExternalLink, Hash } from "lucide-react";
+import { Pencil, Trash2, FileText, Image as ImageIcon, Video, Youtube, Download, ExternalLink, Hash, BookOpen } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { format } from "date-fns";
 
@@ -99,6 +99,17 @@ export default function MateriKonselingList({ materiList, isLoading, onEdit, onD
                   </div>
 
                   <div className="p-5">
+                    {/* Judul Materi */}
+                    <div className="mb-4 pb-4 border-b-2 border-sky-100">
+                      <div className="flex items-start gap-3 bg-gradient-to-r from-sky-50 to-purple-50 p-4 rounded-xl">
+                        <BookOpen className="w-6 h-6 text-sky-600 flex-shrink-0 mt-1" />
+                        <div className="flex-1">
+                          <p className="text-xs text-gray-500 font-medium mb-1">Judul Materi</p>
+                          <h4 className="font-bold text-lg text-gray-900 leading-tight">{materi.judul_materi}</h4>
+                        </div>
+                      </div>
+                    </div>
+
                     {/* File Preview */}
                     {materi.tipe_file === "Image" && (
                       <div className="mb-4 rounded-lg overflow-hidden border-2 border-sky-200">

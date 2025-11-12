@@ -23,6 +23,7 @@ export default function MateriKonselingForm({ materi, onSubmit, onCancel, isLoad
   const [formData, setFormData] = useState(
     materi || {
       id_materi: "",
+      judul_materi: "",
       deskripsi: "",
       file_url: "",
       tipe_file: "",
@@ -150,6 +151,20 @@ export default function MateriKonselingForm({ materi, onSubmit, onCancel, isLoad
             )}
 
             <div className="grid grid-cols-1 gap-6">
+              <div className="space-y-2">
+                <Label htmlFor="judul_materi" className="text-gray-700 font-semibold text-base">
+                  Judul Materi <span className="text-red-500">*</span>
+                </Label>
+                <Input
+                  id="judul_materi"
+                  value={formData.judul_materi}
+                  onChange={(e) => handleChange("judul_materi", e.target.value)}
+                  placeholder="Masukkan judul materi konseling"
+                  required
+                  className="bg-white border-2 border-sky-200 focus:border-sky-500 h-12 text-base"
+                />
+              </div>
+
               <div className="space-y-2">
                 <Label className="text-gray-700 font-semibold text-base">
                   Metode Input <span className="text-red-500">*</span>
