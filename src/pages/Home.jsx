@@ -1,12 +1,13 @@
 import React, { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Users, Calendar, Star, BookOpen, GraduationCap, BookText, FolderOpen } from "lucide-react";
+import { Users, Calendar, Star, BookOpen, GraduationCap, BookText, FolderOpen, MessageSquare } from "lucide-react";
 import GuruManagement from "../components/konseling/GuruManagement";
 import JadwalManagement from "../components/konseling/JadwalManagement";
 import BookingManagement from "../components/booking/BookingManagement";
 import SiswaManagement from "../components/siswa/SiswaManagement";
 import JurnalHarianManagement from "../components/jurnal/JurnalHarianManagement";
 import MateriKonselingManagement from "../components/materi/MateriKonselingManagement";
+import DiscussionManagement from "../components/diskusi/DiscussionManagement";
 
 export default function Home() {
   return (
@@ -30,7 +31,7 @@ export default function Home() {
       {/* Main Tabs */}
       <Tabs defaultValue="siswa" className="w-full">
         <div className="flex justify-center mb-10">
-          <TabsList className="grid w-full max-w-5xl grid-cols-6 h-16 bg-white shadow-xl rounded-2xl p-2 border-2 border-sky-200">
+          <TabsList className="grid w-full max-w-6xl grid-cols-7 h-16 bg-white shadow-xl rounded-2xl p-2 border-2 border-sky-200">
             <TabsTrigger 
               value="siswa" 
               className="flex items-center gap-2 rounded-xl text-xs md:text-base font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-400 data-[state=active]:to-purple-500 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300"
@@ -73,6 +74,13 @@ export default function Home() {
               <FolderOpen className="w-5 h-5" />
               <span className="hidden sm:inline">Materi</span>
             </TabsTrigger>
+            <TabsTrigger 
+              value="diskusi"
+              className="flex items-center gap-2 rounded-xl text-xs md:text-base font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-indigo-400 data-[state=active]:to-blue-400 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300"
+            >
+              <MessageSquare className="w-5 h-5" />
+              <span className="hidden sm:inline">Diskusi</span>
+            </TabsTrigger>
           </TabsList>
         </div>
 
@@ -98,6 +106,10 @@ export default function Home() {
 
         <TabsContent value="materi">
           <MateriKonselingManagement />
+        </TabsContent>
+
+        <TabsContent value="diskusi">
+          <DiscussionManagement />
         </TabsContent>
       </Tabs>
     </div>
