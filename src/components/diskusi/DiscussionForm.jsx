@@ -9,6 +9,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Save, X, MessageSquare, AlertCircle } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 
+const STATUS_OPTIONS = ["Aktif", "Tidak Aktif"];
+
 // Generate unique ID Diskusi
 const generateDiskusiId = () => {
   const timestamp = Date.now();
@@ -24,6 +26,7 @@ export default function DiscussionForm({ diskusi, guruList, isLoadingGuru, onSub
       deskripsi: "",
       nik_nip: "",
       nama_guru: "",
+      status: "Aktif",
     }
   );
   const [errorMessage, setErrorMessage] = useState("");
@@ -91,7 +94,7 @@ export default function DiscussionForm({ diskusi, guruList, isLoadingGuru, onSub
               </Alert>
             )}
 
-            <div className="grid grid-cols-1 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <Label htmlFor="guru" className="text-gray-700 font-semibold text-base">
                   Guru <span className="text-red-500">*</span>
@@ -116,6 +119,28 @@ export default function DiscussionForm({ diskusi, guruList, isLoadingGuru, onSub
               </div>
 
               <div className="space-y-2">
+                <Label htmlFor="status" className="text-gray-700 font-semibold text-base">
+                  Status <span className="text-red-500">*</span>
+                </Label>
+                <Select
+                  value={formData.status}
+                  onValueChange={(value) => handleChange("status", value)}
+                  required
+                >
+                  <SelectTrigger className="bg-white border-2 border-sky-200 focus:border-sky-500 h-12 text-base">
+                    <SelectValue placeholder="Pilih status" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {STATUS_OPTIONS.map((status) => (
+                      <SelectItem key={status} value={status}>
+                        {status}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="space-y-2 md:col-span-2">
                 <Label htmlFor="judul" className="text-gray-700 font-semibold text-base">
                   Judul Diskusi <span className="text-red-500">*</span>
                 </Label>
@@ -129,7 +154,7 @@ export default function DiscussionForm({ diskusi, guruList, isLoadingGuru, onSub
                 />
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-2 md:col-span-2">
                 <Label htmlFor="deskripsi" className="text-gray-700 font-semibold text-base">
                   Deskripsi <span className="text-red-500">*</span>
                 </Label>

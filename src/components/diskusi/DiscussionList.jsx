@@ -7,6 +7,11 @@ import { Pencil, Trash2, MessageSquare, User, Calendar, Hash } from "lucide-reac
 import { Skeleton } from "@/components/ui/skeleton";
 import { format } from "date-fns";
 
+const STATUS_COLORS = {
+  "Aktif": "bg-green-100 text-green-800 border-green-300",
+  "Tidak Aktif": "bg-red-100 text-red-800 border-red-300"
+};
+
 export default function DiscussionList({ diskusiList, isLoading, onEdit, onDelete, isDeleting }) {
   if (isLoading) {
     return (
@@ -68,6 +73,9 @@ export default function DiscussionList({ diskusiList, isLoading, onEdit, onDelet
                           </p>
                         </div>
                       </div>
+                      <Badge className={`${STATUS_COLORS[diskusi.status]} border-2 font-bold`}>
+                        {diskusi.status}
+                      </Badge>
                     </div>
                   </div>
 
