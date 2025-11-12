@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Users, Calendar, Star } from "lucide-react";
+import { Users, Calendar, Star, BookOpen } from "lucide-react";
 import GuruManagement from "../components/konseling/GuruManagement";
 import JadwalManagement from "../components/konseling/JadwalManagement";
+import BookingManagement from "../components/booking/BookingManagement";
 
 export default function Home() {
   return (
@@ -19,17 +20,17 @@ export default function Home() {
           Kelola Jadwal Konseling
         </h2>
         <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-          Atur data guru dan jadwal konseling dengan mudah, cepat, dan efisien
+          Atur data guru, jadwal konseling, dan booking konseling dengan mudah, cepat, dan efisien
         </p>
       </div>
 
       {/* Main Tabs */}
       <Tabs defaultValue="guru" className="w-full">
         <div className="flex justify-center mb-10">
-          <TabsList className="grid w-full max-w-lg grid-cols-2 h-16 bg-white shadow-xl rounded-2xl p-2 border-2 border-sky-200">
+          <TabsList className="grid w-full max-w-2xl grid-cols-3 h-16 bg-white shadow-xl rounded-2xl p-2 border-2 border-sky-200">
             <TabsTrigger 
               value="guru" 
-              className="flex items-center gap-3 rounded-xl text-base font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-sky-400 data-[state=active]:to-sky-500 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300"
+              className="flex items-center gap-2 rounded-xl text-sm md:text-base font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-sky-400 data-[state=active]:to-sky-500 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300"
             >
               <Users className="w-5 h-5" />
               <span className="hidden sm:inline">Data Guru</span>
@@ -37,11 +38,19 @@ export default function Home() {
             </TabsTrigger>
             <TabsTrigger 
               value="jadwal"
-              className="flex items-center gap-3 rounded-xl text-base font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-sky-400 data-[state=active]:to-gray-400 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300"
+              className="flex items-center gap-2 rounded-xl text-sm md:text-base font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-sky-400 data-[state=active]:to-gray-400 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300"
             >
               <Calendar className="w-5 h-5" />
-              <span className="hidden sm:inline">Jadwal Konseling</span>
+              <span className="hidden sm:inline">Jadwal</span>
               <span className="sm:hidden">Jadwal</span>
+            </TabsTrigger>
+            <TabsTrigger 
+              value="booking"
+              className="flex items-center gap-2 rounded-xl text-sm md:text-base font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-gray-400 data-[state=active]:to-slate-400 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300"
+            >
+              <BookOpen className="w-5 h-5" />
+              <span className="hidden sm:inline">Booking</span>
+              <span className="sm:hidden">Booking</span>
             </TabsTrigger>
           </TabsList>
         </div>
@@ -52,6 +61,10 @@ export default function Home() {
 
         <TabsContent value="jadwal">
           <JadwalManagement />
+        </TabsContent>
+
+        <TabsContent value="booking">
+          <BookingManagement />
         </TabsContent>
       </Tabs>
     </div>
