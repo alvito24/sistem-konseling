@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
@@ -11,6 +11,13 @@ import { Save, X, Upload, FileText, Image as ImageIcon, Video, Youtube, AlertCir
 import { Alert, AlertDescription } from "@/components/ui/alert";
 
 const TIPE_FILE = ["PDF", "Image", "Video", "YouTube"];
+
+// Generate unique ID for materi
+const generateMateriId = () => {
+  const timestamp = Date.now();
+  const random = Math.floor(Math.random() * 1000);
+  return `MTR-${timestamp}-${random}`;
+};
 
 export default function MateriKonselingForm({ materi, onSubmit, onCancel, isLoading }) {
   const [formData, setFormData] = useState(
@@ -27,11 +34,15 @@ export default function MateriKonselingForm({ materi, onSubmit, onCancel, isLoad
   const [validating, setValidating] = useState(false);
   const [uploadMethod, setUploadMethod] = useState(materi?.tipe_file === "YouTube" ? "youtube" : "file");
 
+  // Generate ID Materi automatically when creating new materi
+  useEffect(() => {
+    if (!materi && !formData.id_materi) {
+      setFormData((prev) => ({ ...prev, id_materi: generateMateriId() }));
+    }
+  }, [materi]);
+
   const handleChange = (field, value) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
-    if (field === "id_materi") {
-      setErrorMessage("");
-    }
   };
 
   const handleFileUpload = async (e) => {
@@ -88,20 +99,6 @@ export default function MateriKonselingForm({ materi, onSubmit, onCancel, isLoad
     setValidating(true);
 
     try {
-      // Check if ID Materi already exists
-      const existingMateri = await base44.entities.BankMateriKonseling.filter({ id_materi: formData.id_materi });
-      
-      // If editing, exclude current materi from duplicate check
-      const isDuplicate = materi 
-        ? existingMateri.some(m => m.id !== materi.id)
-        : existingMateri.length > 0;
-
-      if (isDuplicate) {
-        setErrorMessage(`ID Materi "${formData.id_materi}" sudah terdaftar. Silakan gunakan ID yang berbeda.`);
-        setValidating(false);
-        return;
-      }
-
       if (!formData.file_url) {
         setErrorMessage("Harap upload file atau masukkan link YouTube.");
         setValidating(false);
@@ -152,23 +149,7 @@ export default function MateriKonselingForm({ materi, onSubmit, onCancel, isLoad
               </Alert>
             )}
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <Label htmlFor="id_materi" className="text-gray-700 font-semibold text-base">
-                  ID Materi <span className="text-red-500">*</span>
-                </Label>
-                <Input
-                  id="id_materi"
-                  value={formData.id_materi}
-                  onChange={(e) => handleChange("id_materi", e.target.value)}
-                  placeholder="Masukkan ID Materi"
-                  required
-                  className={`bg-white border-2 focus:border-sky-500 h-12 text-base ${
-                    errorMessage ? "border-red-300 focus:border-red-500" : "border-sky-200"
-                  }`}
-                />
-              </div>
-
+            <div className="grid grid-cols-1 gap-6">
               <div className="space-y-2">
                 <Label className="text-gray-700 font-semibold text-base">
                   Metode Input <span className="text-red-500">*</span>
@@ -193,7 +174,7 @@ export default function MateriKonselingForm({ materi, onSubmit, onCancel, isLoad
                 )}
               </div>
 
-              <div className="space-y-2 md:col-span-2">
+              <div className="space-y-2">
                 <Label htmlFor="deskripsi" className="text-gray-700 font-semibold text-base">
                   Deskripsi <span className="text-red-500">*</span>
                 </Label>
