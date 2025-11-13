@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { base44 } from "@/api/base44Client";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { 
@@ -14,29 +15,53 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
-  FileCheck
+  FileCheck,
+  Shield
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-const menuItems = [
-  { name: "Dashboard", icon: Home, page: "Dashboard" },
-  { name: "Data Siswa", icon: GraduationCap, page: "Home", section: "siswa" },
-  { name: "Data Guru", icon: Users, page: "Home", section: "guru" },
-  { name: "Jadwal Konseling", icon: Calendar, page: "Home", section: "jadwal" },
-  { name: "Booking Konseling", icon: BookOpen, page: "Home", section: "booking" },
-  { name: "Jurnal Harian", icon: BookText, page: "Home", section: "jurnal" },
-  { name: "Review Jurnal", icon: FileCheck, page: "Home", section: "review" },
-  { name: "Bank Materi", icon: FolderOpen, page: "Home", section: "materi" },
-  { name: "Kelola Diskusi", icon: MessageSquare, page: "Home", section: "diskusi" },
-  { name: "Forum Diskusi", icon: MessageSquare, page: "ForumDiskusi" },
-];
 
 export default function Layout({ children, currentPageName }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [currentUser, setCurrentUser] = useState(null);
+
+  useEffect(() => {
+    base44.auth.me().then(user => {
+      setCurrentUser(user);
+    }).catch(() => {
+      setCurrentUser(null);
+    });
+  }, []);
 
   const toggleSidebar = () => setSidebarOpen(!sidebarOpen);
   const toggleCollapse = () => setSidebarCollapsed(!sidebarCollapsed);
+
+  const userRole = currentUser?.role_custom || currentUser?.role;
+
+  // Helper function to check if user has access to a module
+  const hasAccess = (allowedRoles) => {
+    if (!userRole) return false;
+    if (userRole === "admin" || userRole === "Admin") return true;
+    return allowedRoles.includes(userRole);
+  };
+
+  // Define menu items with access control
+  const allMenuItems = [
+    { name: "Dashboard", icon: Home, page: "Dashboard", allowedRoles: ["Admin", "Guru BK", "Guru Wali Kelas"] },
+    { name: "Data Siswa", icon: GraduationCap, page: "Home", section: "siswa", allowedRoles: ["Admin"] },
+    { name: "Data Guru", icon: Users, page: "Home", section: "guru", allowedRoles: ["Admin", "Guru BK"] },
+    { name: "Jadwal Konseling", icon: Calendar, page: "Home", section: "jadwal", allowedRoles: ["Admin", "Guru BK"] },
+    { name: "Booking Konseling", icon: BookOpen, page: "Home", section: "booking", allowedRoles: ["Admin", "Siswa"] },
+    { name: "Jurnal Harian", icon: BookText, page: "Home", section: "jurnal", allowedRoles: ["Admin", "Siswa"] },
+    { name: "Review Jurnal", icon: FileCheck, page: "Home", section: "review", allowedRoles: ["Admin", "Guru BK"] },
+    { name: "Bank Materi", icon: FolderOpen, page: "Home", section: "materi", allowedRoles: ["Admin", "Guru BK"] },
+    { name: "Kelola Diskusi", icon: MessageSquare, page: "Home", section: "diskusi", allowedRoles: ["Admin", "Guru BK", "Guru Wali Kelas"] },
+    { name: "Forum Diskusi", icon: MessageSquare, page: "ForumDiskusi", allowedRoles: ["Admin", "Guru BK", "Guru Wali Kelas", "Siswa"] },
+    { name: "Kelola User", icon: Shield, page: "Home", section: "user", allowedRoles: ["Admin"] },
+  ];
+
+  // Filter menu items based on user role
+  const menuItems = allMenuItems.filter(item => hasAccess(item.allowedRoles));
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-sky-50">
