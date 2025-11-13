@@ -13,7 +13,8 @@ import {
   Menu,
   X,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  FileCheck
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -24,6 +25,7 @@ const menuItems = [
   { name: "Jadwal Konseling", icon: Calendar, page: "Home", section: "jadwal" },
   { name: "Booking Konseling", icon: BookOpen, page: "Home", section: "booking" },
   { name: "Jurnal Harian", icon: BookText, page: "Home", section: "jurnal" },
+  { name: "Review Jurnal", icon: FileCheck, page: "Home", section: "review" },
   { name: "Bank Materi", icon: FolderOpen, page: "Home", section: "materi" },
   { name: "Kelola Diskusi", icon: MessageSquare, page: "Home", section: "diskusi" },
   { name: "Forum Diskusi", icon: MessageSquare, page: "ForumDiskusi" },

@@ -1,11 +1,12 @@
 import React, { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Users, Calendar, Star, BookOpen, GraduationCap, BookText, FolderOpen, MessageSquare } from "lucide-react";
+import { Users, Calendar, Star, BookOpen, GraduationCap, BookText, FolderOpen, MessageSquare, FileCheck } from "lucide-react";
 import GuruManagement from "../components/konseling/GuruManagement";
 import JadwalManagement from "../components/konseling/JadwalManagement";
 import BookingManagement from "../components/booking/BookingManagement";
 import SiswaManagement from "../components/siswa/SiswaManagement";
 import JurnalHarianManagement from "../components/jurnal/JurnalHarianManagement";
+import ReviewJurnalManagement from "../components/jurnal/ReviewJurnalManagement";
 import MateriKonselingManagement from "../components/materi/MateriKonselingManagement";
 import DiscussionManagement from "../components/diskusi/DiscussionManagement";
 
@@ -31,7 +32,7 @@ export default function Home() {
       {/* Main Tabs */}
       <Tabs defaultValue="siswa" className="w-full">
         <div className="flex justify-center mb-10">
-          <TabsList className="grid w-full max-w-6xl grid-cols-7 h-16 bg-white shadow-xl rounded-2xl p-2 border-2 border-sky-200">
+          <TabsList className="grid w-full max-w-7xl grid-cols-4 lg:grid-cols-8 h-auto lg:h-16 bg-white shadow-xl rounded-2xl p-2 border-2 border-sky-200 gap-2">
             <TabsTrigger 
               value="siswa" 
               className="flex items-center gap-2 rounded-xl text-xs md:text-base font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-400 data-[state=active]:to-purple-500 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300"
@@ -68,8 +69,15 @@ export default function Home() {
               <span className="hidden sm:inline">Jurnal</span>
             </TabsTrigger>
             <TabsTrigger 
-              value="materi"
+              value="review"
               className="flex items-center gap-2 rounded-xl text-xs md:text-base font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-emerald-400 data-[state=active]:to-teal-400 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300"
+            >
+              <FileCheck className="w-5 h-5" />
+              <span className="hidden sm:inline">Review</span>
+            </TabsTrigger>
+            <TabsTrigger 
+              value="materi"
+              className="flex items-center gap-2 rounded-xl text-xs md:text-base font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-teal-400 data-[state=active]:to-cyan-400 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300"
             >
               <FolderOpen className="w-5 h-5" />
               <span className="hidden sm:inline">Materi</span>
@@ -102,6 +110,10 @@ export default function Home() {
 
         <TabsContent value="jurnal">
           <JurnalHarianManagement />
+        </TabsContent>
+
+        <TabsContent value="review">
+          <ReviewJurnalManagement />
         </TabsContent>
 
         <TabsContent value="materi">
