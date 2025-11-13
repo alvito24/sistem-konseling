@@ -19,6 +19,7 @@ export default function UserForm({ user, guruList, siswaList, isLoadingGuru, isL
       full_name: "",
       role_custom: "",
       status_akun: "Aktif",
+      nik_nip_nis: "",
       nik_nip_guru: "",
       nis_siswa: "",
     }
@@ -36,6 +37,7 @@ export default function UserForm({ user, guruList, siswaList, isLoadingGuru, isL
       role_custom: role,
       nik_nip_guru: "",
       nis_siswa: "",
+      nik_nip_nis: "",
     }));
   };
 
@@ -45,6 +47,7 @@ export default function UserForm({ user, guruList, siswaList, isLoadingGuru, isL
       setFormData((prev) => ({
         ...prev,
         nik_nip_guru: selectedGuru.nik_nip,
+        nik_nip_nis: selectedGuru.nik_nip,
         full_name: selectedGuru.nama,
       }));
     }
@@ -56,6 +59,7 @@ export default function UserForm({ user, guruList, siswaList, isLoadingGuru, isL
       setFormData((prev) => ({
         ...prev,
         nis_siswa: selectedSiswa.nis,
+        nik_nip_nis: selectedSiswa.nis,
         full_name: selectedSiswa.nama,
       }));
     }
@@ -87,6 +91,13 @@ export default function UserForm({ user, guruList, siswaList, isLoadingGuru, isL
         return;
       }
 
+      // For Admin, require NIK/NIP manual input
+      if (formData.role_custom === "Admin" && !formData.nik_nip_nis) {
+        setErrorMessage("Harap masukkan NIK/NIP untuk Admin.");
+        setValidating(false);
+        return;
+      }
+
       setValidating(false);
       onSubmit(formData);
     } catch (error) {
@@ -97,6 +108,7 @@ export default function UserForm({ user, guruList, siswaList, isLoadingGuru, isL
 
   const showGuruSelect = formData.role_custom === "Guru BK" || formData.role_custom === "Guru Wali Kelas";
   const showSiswaSelect = formData.role_custom === "Siswa";
+  const showAdminNikNip = formData.role_custom === "Admin";
 
   return (
     <motion.div
@@ -183,6 +195,23 @@ export default function UserForm({ user, guruList, siswaList, isLoadingGuru, isL
                   </SelectContent>
                 </Select>
               </div>
+
+              {/* Conditional Admin NIK/NIP Input */}
+              {showAdminNikNip && (
+                <div className="space-y-2 md:col-span-2">
+                  <Label htmlFor="nik_nip_admin" className="text-gray-700 font-semibold text-base">
+                    NIK/NIP Admin <span className="text-red-500">*</span>
+                  </Label>
+                  <Input
+                    id="nik_nip_admin"
+                    value={formData.nik_nip_nis}
+                    onChange={(e) => handleChange("nik_nip_nis", e.target.value)}
+                    placeholder="Masukkan NIK/NIP Admin"
+                    required
+                    className="bg-white border-2 border-indigo-200 focus:border-indigo-500 h-12 text-base"
+                  />
+                </div>
+              )}
 
               {/* Conditional Guru Select */}
               {showGuruSelect && (
@@ -282,8 +311,14 @@ export default function UserForm({ user, guruList, siswaList, isLoadingGuru, isL
             {/* Info Box */}
             <Alert className="bg-blue-50 border-2 border-blue-300">
               <AlertCircle className="h-5 w-5 text-blue-600" />
-              <AlertDescription className="text-blue-800">
-                <strong>Catatan:</strong> Password default akan dikirim ke email user setelah akun dibuat. User dapat mengubah password melalui halaman profil.
+              <AlertDescription className="text-blue-800 text-sm">
+                <strong>Akses Modul Berdasarkan Role:</strong>
+                <ul className="mt-2 space-y-1 text-xs">
+                  <li><strong>Admin:</strong> Semua modul</li>
+                  <li><strong>Guru BK:</strong> Dashboard, Jadwal, Review Jurnal, Bank & Browser Materi, Kelola & Forum Diskusi</li>
+                  <li><strong>Guru Wali Kelas:</strong> Dashboard, Browser Materi, Kelola & Forum Diskusi</li>
+                  <li><strong>Siswa:</strong> Booking Konseling, Jurnal Harian, Browser Materi, Forum Diskusi</li>
+                </ul>
               </AlertDescription>
             </Alert>
 

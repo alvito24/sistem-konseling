@@ -28,13 +28,41 @@ export default function Layout({ children, currentPageName }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [currentUser, setCurrentUser] = useState(null);
+  const [userRole, setUserRole] = useState(null);
 
   useEffect(() => {
-    base44.auth.me().then(user => {
-      setCurrentUser(user);
-    }).catch(() => {
-      setCurrentUser(null);
-    });
+    const loadUserData = async () => {
+      try {
+        const user = await base44.auth.me();
+        setCurrentUser(user);
+        
+        // Cari role_custom dari User entity berdasarkan email
+        const userList = await base44.entities.User.list();
+        const userData = userList.find(u => u.email === user.email);
+        
+        if (userData && userData.status_akun === "Aktif") {
+          setUserRole(userData.role_custom);
+        } else if (userData && userData.status_akun === "Non-Aktif") {
+          // User tidak aktif, logout
+          alert("Akun Anda telah dinonaktifkan. Silakan hubungi administrator.");
+          base44.auth.logout();
+        } else {
+          // User belum terdaftar di User entity, cek apakah admin
+          if (user.role === "admin") {
+            setUserRole("Admin");
+          } else {
+            // User tidak memiliki role, arahkan ke halaman info
+            setUserRole(null);
+          }
+        }
+      } catch (error) {
+        console.error("Error loading user:", error);
+        setCurrentUser(null);
+        setUserRole(null);
+      }
+    };
+
+    loadUserData();
   }, []);
 
   const toggleSidebar = () => setSidebarOpen(!sidebarOpen);
@@ -44,12 +72,10 @@ export default function Layout({ children, currentPageName }) {
     base44.auth.logout();
   };
 
-  const userRole = currentUser?.role_custom || currentUser?.role;
-
   // Helper function to check if user has access to a module
   const hasAccess = (allowedRoles) => {
     if (!userRole) return false;
-    if (userRole === "admin" || userRole === "Admin") return true;
+    if (userRole === "Admin") return true;
     return allowedRoles.includes(userRole);
   };
 
@@ -75,6 +101,30 @@ export default function Layout({ children, currentPageName }) {
 
   // Filter menu items based on user role
   const menuItems = allMenuItems.filter(item => hasAccess(item.allowedRoles));
+
+  // Show message if user doesn't have role
+  if (currentUser && !userRole) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-sky-50 flex items-center justify-center p-4">
+        <div className="max-w-md w-full bg-white rounded-2xl shadow-2xl p-8 text-center">
+          <div className="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <Shield className="w-10 h-10 text-red-600" />
+          </div>
+          <h1 className="text-2xl font-bold text-gray-900 mb-3">Akses Ditolak</h1>
+          <p className="text-gray-600 mb-6">
+            Akun Anda belum terdaftar dalam sistem atau belum diberi akses. Silakan hubungi administrator untuk mengatur akun Anda.
+          </p>
+          <Button
+            onClick={handleLogout}
+            className="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700"
+          >
+            <LogOut className="w-5 h-5 mr-2" />
+            Logout
+          </Button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-sky-50">
@@ -140,7 +190,7 @@ export default function Layout({ children, currentPageName }) {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="font-bold text-gray-900 truncate">{currentUser.full_name || currentUser.email}</p>
-                <p className="text-xs text-gray-600 truncate">{userRole}</p>
+                <p className="text-xs text-gray-600 truncate">{userRole || "No Role"}</p>
               </div>
             </div>
           </div>
