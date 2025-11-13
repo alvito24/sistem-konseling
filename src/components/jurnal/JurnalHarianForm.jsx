@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { base44 } from "@/api/base44Client";
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -10,10 +9,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Save, X, BookText, AlertCircle } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 
-const JENIS_JURNAL = ["Private", "Public"];
+const JENIS_OPTIONS = ["Private", "Public"];
 
-// Generate unique No Jurnal
-const generateNoJurnal = () => {
+// Generate unique Jurnal Number
+const generateJurnalNumber = () => {
   const timestamp = Date.now();
   const random = Math.floor(Math.random() * 1000);
   return `JRN-${timestamp}-${random}`;
@@ -28,15 +27,16 @@ export default function JurnalHarianForm({ jurnal, siswaList, isLoadingSiswa, on
       judul_jurnal: "",
       deskripsi: "",
       jenis: "Private",
+      rekomendasi_guru_bk: "",
     }
   );
   const [errorMessage, setErrorMessage] = useState("");
   const [validating, setValidating] = useState(false);
 
-  // Generate No Jurnal automatically when creating new jurnal
+  // Generate Jurnal Number automatically when creating new jurnal
   useEffect(() => {
     if (!jurnal && !formData.no_jurnal) {
-      setFormData((prev) => ({ ...prev, no_jurnal: generateNoJurnal() }));
+      setFormData((prev) => ({ ...prev, no_jurnal: generateJurnalNumber() }));
     }
   }, [jurnal]);
 
@@ -132,7 +132,7 @@ export default function JurnalHarianForm({ jurnal, siswaList, isLoadingSiswa, on
                     <SelectValue placeholder="Pilih jenis jurnal" />
                   </SelectTrigger>
                   <SelectContent>
-                    {JENIS_JURNAL.map((jenis) => (
+                    {JENIS_OPTIONS.map((jenis) => (
                       <SelectItem key={jenis} value={jenis}>
                         {jenis}
                       </SelectItem>
@@ -149,7 +149,7 @@ export default function JurnalHarianForm({ jurnal, siswaList, isLoadingSiswa, on
                   id="judul_jurnal"
                   value={formData.judul_jurnal}
                   onChange={(e) => handleChange("judul_jurnal", e.target.value)}
-                  placeholder="Masukkan judul jurnal harian"
+                  placeholder="Masukkan judul jurnal"
                   required
                   className="bg-white border-2 border-sky-200 focus:border-sky-500 h-12 text-base"
                 />
@@ -167,6 +167,23 @@ export default function JurnalHarianForm({ jurnal, siswaList, isLoadingSiswa, on
                   required
                   className="bg-white border-2 border-sky-200 focus:border-sky-500 h-32 text-base"
                 />
+              </div>
+
+              <div className="space-y-2 md:col-span-2">
+                <Label htmlFor="rekomendasi_guru_bk" className="text-gray-700 font-semibold text-base">
+                  Rekomendasi Guru BK
+                </Label>
+                <Textarea
+                  id="rekomendasi_guru_bk"
+                  value={formData.rekomendasi_guru_bk}
+                  onChange={(e) => handleChange("rekomendasi_guru_bk", e.target.value)}
+                  placeholder="Rekomendasi dari Guru BK (akan diisi oleh Guru BK)"
+                  disabled
+                  className="bg-gray-100 border-2 border-gray-300 h-24 text-base cursor-not-allowed"
+                />
+                <p className="text-sm text-gray-500 italic">
+                  * Field ini hanya dapat diisi oleh Guru BK
+                </p>
               </div>
             </div>
 

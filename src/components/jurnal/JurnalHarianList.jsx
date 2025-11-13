@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Pencil, Trash2, BookText, Lock, Globe, User, Calendar, Hash, Heading } from "lucide-react";
+import { Pencil, Trash2, BookText, User, Calendar, Hash, FileText } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { format } from "date-fns";
 
@@ -13,8 +13,8 @@ const JENIS_COLORS = {
 };
 
 const JENIS_ICONS = {
-  "Private": Lock,
-  "Public": Globe
+  "Private": "🔒",
+  "Public": "🌐"
 };
 
 export default function JurnalHarianList({ jurnalList, isLoading, onEdit, onDelete, isDeleting }) {
@@ -51,8 +51,6 @@ export default function JurnalHarianList({ jurnalList, isLoading, onEdit, onDele
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <AnimatePresence>
           {jurnalList.map((jurnal, index) => {
-            const JenisIcon = JENIS_ICONS[jurnal.jenis];
-            
             return (
               <motion.div
                 key={jurnal.id}
@@ -80,17 +78,16 @@ export default function JurnalHarianList({ jurnalList, isLoading, onEdit, onDele
                           </p>
                         </div>
                       </div>
-                      <Badge className={`${JENIS_COLORS[jurnal.jenis]} border-2 font-bold flex items-center gap-1`}>
-                        <JenisIcon className="w-3 h-3" />
-                        {jurnal.jenis}
+                      <Badge className={`${JENIS_COLORS[jurnal.jenis]} border-2 font-bold`}>
+                        {JENIS_ICONS[jurnal.jenis]} {jurnal.jenis}
                       </Badge>
                     </div>
                   </div>
 
                   <div className="p-5">
                     {/* Student Info */}
-                    <div className="flex items-center gap-3 bg-gradient-to-r from-purple-50 to-pink-50 p-4 rounded-xl mb-4 border-2 border-purple-200">
-                      <div className="w-10 h-10 bg-purple-300 rounded-full flex items-center justify-center flex-shrink-0">
+                    <div className="flex items-center gap-3 bg-gradient-to-r from-sky-50 to-blue-50 p-4 rounded-xl mb-4 border-2 border-sky-200">
+                      <div className="w-10 h-10 bg-sky-300 rounded-full flex items-center justify-center flex-shrink-0">
                         <User className="w-5 h-5 text-white" />
                       </div>
                       <div className="flex-1 min-w-0">
@@ -102,22 +99,30 @@ export default function JurnalHarianList({ jurnalList, isLoading, onEdit, onDele
 
                     {/* Judul Jurnal */}
                     <div className="mb-4 pb-4 border-b-2 border-sky-100">
-                      <div className="flex items-start gap-3 bg-gradient-to-r from-sky-50 to-blue-50 p-4 rounded-xl">
-                        <Heading className="w-6 h-6 text-sky-600 flex-shrink-0 mt-1" />
-                        <div className="flex-1">
-                          <p className="text-xs text-gray-500 font-medium mb-1">Judul Jurnal</p>
-                          <h4 className="font-bold text-lg text-gray-900 leading-tight">{jurnal.judul_jurnal}</h4>
-                        </div>
-                      </div>
+                      <p className="text-xs font-semibold text-gray-500 mb-2">Judul:</p>
+                      <h4 className="font-bold text-lg text-gray-900 leading-tight">{jurnal.judul_jurnal}</h4>
                     </div>
 
                     {/* Deskripsi */}
                     <div className="mb-4">
                       <p className="text-xs font-semibold text-gray-500 mb-2">Deskripsi:</p>
-                      <p className="text-sm text-gray-700 bg-gray-50 p-4 rounded-lg leading-relaxed">
+                      <p className="text-sm text-gray-700 bg-gray-50 p-4 rounded-lg leading-relaxed line-clamp-3">
                         {jurnal.deskripsi}
                       </p>
                     </div>
+
+                    {/* Rekomendasi Guru BK */}
+                    {jurnal.rekomendasi_guru_bk && (
+                      <div className="mb-4 bg-amber-50 border-2 border-amber-200 rounded-lg p-4">
+                        <p className="text-xs font-semibold text-amber-700 mb-2 flex items-center gap-2">
+                          <FileText className="w-4 h-4" />
+                          Rekomendasi Guru BK:
+                        </p>
+                        <p className="text-sm text-gray-700 leading-relaxed">
+                          {jurnal.rekomendasi_guru_bk}
+                        </p>
+                      </div>
+                    )}
 
                     {/* Actions */}
                     <div className="flex gap-3 mt-4">
