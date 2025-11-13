@@ -4,7 +4,9 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { BookText, FileCheck, User, Calendar, Hash } from "lucide-react";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Label } from "@/components/ui/label";
+import { BookText, FileCheck, User, Calendar, Hash, Filter } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Skeleton } from "@/components/ui/skeleton";
 import { format } from "date-fns";
@@ -12,6 +14,7 @@ import ReviewJurnalForm from "./ReviewJurnalForm";
 
 export default function ReviewJurnalManagement() {
   const [selectedJurnal, setSelectedJurnal] = useState(null);
+  const [filterStatus, setFilterStatus] = useState("semua"); // semua, sudah_review, belum_review
   const queryClient = useQueryClient();
 
   const { data: jurnalList, isLoading } = useQuery({
@@ -39,6 +42,14 @@ export default function ReviewJurnalManagement() {
     setSelectedJurnal(null);
   };
 
+  // Filter jurnal berdasarkan status review
+  const filteredJurnalList = jurnalList.filter(jurnal => {
+    if (filterStatus === "semua") return true;
+    if (filterStatus === "sudah_review") return jurnal.rekomendasi_guru_bk && jurnal.rekomendasi_guru_bk.trim() !== "";
+    if (filterStatus === "belum_review") return !jurnal.rekomendasi_guru_bk || jurnal.rekomendasi_guru_bk.trim() === "";
+    return true;
+  });
+
   return (
     <div className="space-y-6">
       <Card className="shadow-2xl border-0 bg-white/90 backdrop-blur-sm overflow-hidden">
@@ -65,6 +76,70 @@ export default function ReviewJurnalManagement() {
             )}
           </AnimatePresence>
 
+          {/* Filter Section */}
+          {!selectedJurnal && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mb-8 bg-gradient-to-r from-sky-50 to-blue-50 rounded-xl p-6 border-2 border-sky-200"
+            >
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-8 h-8 bg-sky-400 rounded-lg flex items-center justify-center">
+                  <Filter className="w-5 h-5 text-white" />
+                </div>
+                <h3 className="text-lg font-bold text-gray-800">Filter Status Review</h3>
+              </div>
+              <RadioGroup value={filterStatus} onValueChange={setFilterStatus}>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="flex items-center space-x-3 bg-white p-4 rounded-lg border-2 border-sky-200 hover:border-sky-400 transition-all duration-300 cursor-pointer">
+                    <RadioGroupItem value="semua" id="semua" />
+                    <Label htmlFor="semua" className="cursor-pointer font-semibold text-gray-700 flex-1">
+                      <div className="flex items-center gap-2">
+                        <span className="text-2xl">📋</span>
+                        <div>
+                          <p className="font-bold">Semua Jurnal</p>
+                          <p className="text-xs text-gray-500">
+                            Tampilkan semua ({jurnalList.length})
+                          </p>
+                        </div>
+                      </div>
+                    </Label>
+                  </div>
+
+                  <div className="flex items-center space-x-3 bg-white p-4 rounded-lg border-2 border-green-200 hover:border-green-400 transition-all duration-300 cursor-pointer">
+                    <RadioGroupItem value="sudah_review" id="sudah_review" />
+                    <Label htmlFor="sudah_review" className="cursor-pointer font-semibold text-gray-700 flex-1">
+                      <div className="flex items-center gap-2">
+                        <span className="text-2xl">✅</span>
+                        <div>
+                          <p className="font-bold">Sudah Direview</p>
+                          <p className="text-xs text-gray-500">
+                            Tampilkan yang sudah ({jurnalList.filter(j => j.rekomendasi_guru_bk && j.rekomendasi_guru_bk.trim() !== "").length})
+                          </p>
+                        </div>
+                      </div>
+                    </Label>
+                  </div>
+
+                  <div className="flex items-center space-x-3 bg-white p-4 rounded-lg border-2 border-amber-200 hover:border-amber-400 transition-all duration-300 cursor-pointer">
+                    <RadioGroupItem value="belum_review" id="belum_review" />
+                    <Label htmlFor="belum_review" className="cursor-pointer font-semibold text-gray-700 flex-1">
+                      <div className="flex items-center gap-2">
+                        <span className="text-2xl">⏳</span>
+                        <div>
+                          <p className="font-bold">Belum Direview</p>
+                          <p className="text-xs text-gray-500">
+                            Tampilkan yang belum ({jurnalList.filter(j => !j.rekomendasi_guru_bk || j.rekomendasi_guru_bk.trim() === "").length})
+                          </p>
+                        </div>
+                      </div>
+                    </Label>
+                  </div>
+                </div>
+              </RadioGroup>
+            </motion.div>
+          )}
+
           {/* List Jurnal Public */}
           {isLoading ? (
             <div className="space-y-4 mt-6">
@@ -78,19 +153,34 @@ export default function ReviewJurnalManagement() {
                 </Card>
               ))}
             </div>
-          ) : jurnalList.length === 0 ? (
+          ) : filteredJurnalList.length === 0 ? (
             <div className="text-center py-16">
               <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-sky-100 to-gray-200 rounded-full flex items-center justify-center">
                 <BookText className="w-12 h-12 text-sky-500" />
               </div>
-              <p className="text-gray-600 text-xl font-semibold mb-2">Belum ada jurnal public</p>
-              <p className="text-gray-500">Jurnal harian dengan jenis Public akan muncul di sini</p>
+              <p className="text-gray-600 text-xl font-semibold mb-2">
+                {filterStatus === "semua" && "Belum ada jurnal public"}
+                {filterStatus === "sudah_review" && "Belum ada jurnal yang sudah direview"}
+                {filterStatus === "belum_review" && "Semua jurnal sudah direview"}
+              </p>
+              <p className="text-gray-500">
+                {filterStatus === "semua" && "Jurnal harian dengan jenis Public akan muncul di sini"}
+                {filterStatus === "sudah_review" && "Jurnal yang sudah diberi rekomendasi akan muncul di sini"}
+                {filterStatus === "belum_review" && "Jurnal yang belum diberi rekomendasi akan muncul di sini"}
+              </p>
             </div>
           ) : (
             <div className="mt-8">
+              {/* Result Count */}
+              <div className="mb-4 flex items-center gap-2 text-gray-600">
+                <span className="font-semibold text-lg">
+                  Menampilkan {filteredJurnalList.length} dari {jurnalList.length} jurnal
+                </span>
+              </div>
+
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <AnimatePresence>
-                  {jurnalList.map((jurnal, index) => (
+                  {filteredJurnalList.map((jurnal, index) => (
                     <motion.div
                       key={jurnal.id}
                       initial={{ opacity: 0, scale: 0.9, y: 20 }}
