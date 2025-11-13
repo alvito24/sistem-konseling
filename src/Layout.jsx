@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { 
   Home, 
@@ -25,53 +25,39 @@ import {
 import { Button } from "@/components/ui/button";
 
 export default function Layout({ children, currentPageName }) {
-  const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [currentUser, setCurrentUser] = useState(null);
 
   useEffect(() => {
-    // Check session from localStorage or sessionStorage
-    const sessionData = localStorage.getItem("userSession") || sessionStorage.getItem("userSession");
-    
-    if (sessionData) {
-      try {
-        const user = JSON.parse(sessionData);
-        setCurrentUser(user);
-      } catch (error) {
-        console.error("Error parsing session:", error);
-        // Clear invalid session
-        localStorage.removeItem("userSession");
-        sessionStorage.removeItem("userSession");
-        navigate(createPageUrl("Login"));
-      }
-    } else {
-      // No session, redirect to login
-      if (currentPageName !== "Login") {
-        navigate(createPageUrl("Login"));
-      }
-    }
-  }, [navigate, currentPageName]);
+    base44.auth.me().then(user => {
+      setCurrentUser(user);
+    }).catch(() => {
+      setCurrentUser(null);
+    });
+  }, []);
 
   const toggleSidebar = () => setSidebarOpen(!sidebarOpen);
   const toggleCollapse = () => setSidebarCollapsed(!sidebarCollapsed);
 
   const handleLogout = () => {
-    localStorage.removeItem("userSession");
-    sessionStorage.removeItem("userSession");
-    navigate(createPageUrl("Login"));
+    base44.auth.logout();
   };
 
-  const userRole = currentUser?.role;
+  const userRole = currentUser?.role_custom || currentUser?.role;
 
   // Helper function to check if user has access to a module
   const hasAccess = (allowedRoles) => {
     if (!userRole) return false;
-    if (userRole === "Admin") return true;
+    if (userRole === "admin" || userRole === "Admin") return true;
     return allowedRoles.includes(userRole);
   };
 
-  // Define menu items with access control based on new requirements
+  // Define menu items with access control based on requirements:
+  // - Siswa: Booking Konseling, Jurnal Harian, Browser Materi, Forum Diskusi
+  // - Guru BK: Dashboard, Jadwal Konseling, Review Jurnal, Bank Materi, Browser Materi, Kelola Diskusi, Forum Diskusi
+  // - Guru Wali Kelas: Dashboard, Browser Materi, Kelola Diskusi, Forum Diskusi
+  // - Admin: Semua modul
   const allMenuItems = [
     { name: "Dashboard", icon: Home, page: "Dashboard", allowedRoles: ["Admin", "Guru BK", "Guru Wali Kelas"] },
     { name: "Data Siswa", icon: GraduationCap, page: "DataSiswa", allowedRoles: ["Admin"] },
@@ -89,16 +75,6 @@ export default function Layout({ children, currentPageName }) {
 
   // Filter menu items based on user role
   const menuItems = allMenuItems.filter(item => hasAccess(item.allowedRoles));
-
-  // Don't render layout for Login page
-  if (currentPageName === "Login") {
-    return children;
-  }
-
-  // Don't render if no user session
-  if (!currentUser) {
-    return null;
-  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-sky-50">
@@ -156,18 +132,14 @@ export default function Layout({ children, currentPageName }) {
         </div>
 
         {/* User Info */}
-        {!sidebarCollapsed && (
+        {!sidebarCollapsed && currentUser && (
           <div className="p-4 border-b-2 border-sky-200 bg-gradient-to-br from-sky-50 to-white">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-sky-400 to-blue-500 flex items-center justify-center text-white font-bold text-lg shadow-lg overflow-hidden">
-                {currentUser.foto_url ? (
-                  <img src={currentUser.foto_url} alt={currentUser.nama} className="w-full h-full object-cover" />
-                ) : (
-                  <User className="w-6 h-6" />
-                )}
+              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-sky-400 to-blue-500 flex items-center justify-center text-white font-bold text-lg shadow-lg">
+                <User className="w-6 h-6" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="font-bold text-gray-900 truncate">{currentUser.nama}</p>
+                <p className="font-bold text-gray-900 truncate">{currentUser.full_name || currentUser.email}</p>
                 <p className="text-xs text-gray-600 truncate">{userRole}</p>
               </div>
             </div>
@@ -218,12 +190,12 @@ export default function Layout({ children, currentPageName }) {
         </nav>
 
         {/* Logout Button */}
-        <div className="p-4 border-t-2 border-sky-200 mt-auto">
+        <div className="p-4 border-t-2 border-sky-200 sticky bottom-0 bg-white">
           <Button
             onClick={handleLogout}
             variant="outline"
             className={`${
-              sidebarCollapsed ? "w-12 h-12 p-0" : "w-full"
+              sidebarCollapsed ? "w-12 h-12 p-0 mx-auto" : "w-full"
             } border-2 border-red-300 text-red-600 hover:bg-red-50 hover:border-red-400 font-semibold`}
           >
             <LogOut className={`w-5 h-5 ${sidebarCollapsed ? "" : "mr-2"}`} />
