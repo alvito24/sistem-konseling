@@ -17,7 +17,8 @@ import {
   ChevronRight,
   FileCheck,
   Shield,
-  BookMarked
+  BookMarked,
+  Briefcase
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -49,17 +50,17 @@ export default function Layout({ children, currentPageName }) {
   // Define menu items with access control
   const allMenuItems = [
     { name: "Dashboard", icon: Home, page: "Dashboard", allowedRoles: ["Admin", "Guru BK", "Guru Wali Kelas"] },
-    { name: "Data Siswa", icon: GraduationCap, page: "Home", section: "siswa", allowedRoles: ["Admin"] },
-    { name: "Data Guru", icon: Users, page: "Home", section: "guru", allowedRoles: ["Admin", "Guru BK"] },
-    { name: "Jadwal Konseling", icon: Calendar, page: "Home", section: "jadwal", allowedRoles: ["Admin", "Guru BK"] },
-    { name: "Booking Konseling", icon: BookOpen, page: "Home", section: "booking", allowedRoles: ["Admin", "Siswa"] },
-    { name: "Jurnal Harian", icon: BookText, page: "Home", section: "jurnal", allowedRoles: ["Admin", "Siswa"] },
-    { name: "Review Jurnal", icon: FileCheck, page: "Home", section: "review", allowedRoles: ["Admin", "Guru BK"] },
-    { name: "Bank Materi", icon: FolderOpen, page: "Home", section: "materi", allowedRoles: ["Admin", "Guru BK"] },
+    { name: "Data Siswa", icon: GraduationCap, page: "DataSiswa", allowedRoles: ["Admin"] },
+    { name: "Data Guru", icon: Users, page: "DataGuru", allowedRoles: ["Admin", "Guru BK"] },
+    { name: "Jadwal Konseling", icon: Calendar, page: "JadwalKonseling", allowedRoles: ["Admin", "Guru BK"] },
+    { name: "Booking Konseling", icon: BookOpen, page: "BookingKonseling", allowedRoles: ["Admin", "Siswa"] },
+    { name: "Jurnal Harian", icon: BookText, page: "JurnalHarian", allowedRoles: ["Admin", "Siswa"] },
+    { name: "Review Jurnal", icon: FileCheck, page: "ReviewJurnal", allowedRoles: ["Admin", "Guru BK"] },
+    { name: "Bank Materi", icon: FolderOpen, page: "BankMateri", allowedRoles: ["Admin", "Guru BK"] },
     { name: "Browser Materi", icon: BookMarked, page: "BrowserMateri", allowedRoles: ["Admin", "Guru BK", "Guru Wali Kelas", "Siswa"] },
-    { name: "Kelola Diskusi", icon: MessageSquare, page: "Home", section: "diskusi", allowedRoles: ["Admin", "Guru BK", "Guru Wali Kelas"] },
+    { name: "Kelola Diskusi", icon: Briefcase, page: "KelolaDiskusi", allowedRoles: ["Admin", "Guru BK", "Guru Wali Kelas"] },
     { name: "Forum Diskusi", icon: MessageSquare, page: "ForumDiskusi", allowedRoles: ["Admin", "Guru BK", "Guru Wali Kelas", "Siswa"] },
-    { name: "Kelola User", icon: Shield, page: "Home", section: "user", allowedRoles: ["Admin"] },
+    { name: "Kelola User", icon: Shield, page: "KelolaUser", allowedRoles: ["Admin"] },
   ];
 
   // Filter menu items based on user role
@@ -86,12 +87,12 @@ export default function Layout({ children, currentPageName }) {
 
       {/* Sidebar */}
       <aside
-        className={`fixed top-0 left-0 h-screen bg-white shadow-2xl z-50 transition-all duration-300 border-r-2 border-sky-200 ${
+        className={`fixed top-0 left-0 h-screen bg-white shadow-2xl z-50 transition-all duration-300 border-r-2 border-sky-200 overflow-y-auto ${
           sidebarCollapsed ? "lg:w-20" : "lg:w-72"
         } ${sidebarOpen ? "translate-x-0" : "-translate-x-full"} lg:translate-x-0`}
       >
         {/* Sidebar Header */}
-        <div className="bg-gradient-to-r from-sky-400 to-blue-500 p-6 border-b-2 border-sky-300">
+        <div className="bg-gradient-to-r from-sky-400 to-blue-500 p-6 border-b-2 border-sky-300 sticky top-0 z-10">
           <div className="flex items-center justify-between">
             {!sidebarCollapsed && (
               <div className="flex items-center gap-3">
@@ -121,7 +122,7 @@ export default function Layout({ children, currentPageName }) {
         </div>
 
         {/* Collapse Button (Desktop Only) */}
-        <div className="hidden lg:block absolute -right-3 top-24">
+        <div className="hidden lg:block absolute -right-3 top-24 z-20">
           <Button
             variant="outline"
             size="icon"
@@ -137,13 +138,11 @@ export default function Layout({ children, currentPageName }) {
         </div>
 
         {/* Menu Items */}
-        <nav className="p-4 space-y-2 overflow-y-auto h-[calc(100vh-120px)]">
+        <nav className="p-4 space-y-2 pb-20">
           {menuItems.map((item) => {
             const Icon = item.icon;
             const isActive = currentPageName === item.page;
-            const linkUrl = item.section 
-              ? `${createPageUrl(item.page)}#${item.section}` 
-              : createPageUrl(item.page);
+            const linkUrl = createPageUrl(item.page);
 
             return (
               <Link
