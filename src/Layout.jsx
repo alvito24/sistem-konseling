@@ -16,7 +16,8 @@ import {
   ChevronLeft,
   ChevronRight,
   FileCheck,
-  Shield
+  Shield,
+  BookMarked
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -55,6 +56,7 @@ export default function Layout({ children, currentPageName }) {
     { name: "Jurnal Harian", icon: BookText, page: "Home", section: "jurnal", allowedRoles: ["Admin", "Siswa"] },
     { name: "Review Jurnal", icon: FileCheck, page: "Home", section: "review", allowedRoles: ["Admin", "Guru BK"] },
     { name: "Bank Materi", icon: FolderOpen, page: "Home", section: "materi", allowedRoles: ["Admin", "Guru BK"] },
+    { name: "Browser Materi", icon: BookMarked, page: "BrowserMateri", allowedRoles: ["Admin", "Guru BK", "Guru Wali Kelas", "Siswa"] },
     { name: "Kelola Diskusi", icon: MessageSquare, page: "Home", section: "diskusi", allowedRoles: ["Admin", "Guru BK", "Guru Wali Kelas"] },
     { name: "Forum Diskusi", icon: MessageSquare, page: "ForumDiskusi", allowedRoles: ["Admin", "Guru BK", "Guru Wali Kelas", "Siswa"] },
     { name: "Kelola User", icon: Shield, page: "Home", section: "user", allowedRoles: ["Admin"] },
