@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from "react";
-import { base44 } from "@/api/base44Client";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { 
@@ -18,113 +17,32 @@ import {
   FileCheck,
   Shield,
   BookMarked,
-  Briefcase,
-  LogOut,
-  User
+  Briefcase
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function Layout({ children, currentPageName }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [currentUser, setCurrentUser] = useState(null);
-  const [userRole, setUserRole] = useState(null);
-
-  useEffect(() => {
-    const loadUserData = async () => {
-      try {
-        const user = await base44.auth.me();
-        setCurrentUser(user);
-        
-        // Cari role_custom dari User entity berdasarkan email
-        const userList = await base44.entities.User.list();
-        const userData = userList.find(u => u.email === user.email);
-        
-        if (userData && userData.status_akun === "Aktif") {
-          setUserRole(userData.role_custom);
-        } else if (userData && userData.status_akun === "Non-Aktif") {
-          // User tidak aktif, logout
-          alert("Akun Anda telah dinonaktifkan. Silakan hubungi administrator.");
-          base44.auth.logout();
-        } else {
-          // User belum terdaftar di User entity, cek apakah admin
-          if (user.role === "admin") {
-            setUserRole("Admin");
-          } else {
-            // User tidak memiliki role, arahkan ke halaman info
-            setUserRole(null);
-          }
-        }
-      } catch (error) {
-        console.error("Error loading user:", error);
-        setCurrentUser(null);
-        setUserRole(null);
-      }
-    };
-
-    loadUserData();
-  }, []);
 
   const toggleSidebar = () => setSidebarOpen(!sidebarOpen);
   const toggleCollapse = () => setSidebarCollapsed(!sidebarCollapsed);
 
-  const handleLogout = () => {
-    base44.auth.logout();
-  };
-
-  // Helper function to check if user has access to a module
-  const hasAccess = (allowedRoles) => {
-    if (!userRole) return false;
-    if (userRole === "Admin") return true;
-    return allowedRoles.includes(userRole);
-  };
-
-  // Define menu items with access control based on requirements:
-  // - Siswa: Booking Konseling, Jurnal Harian, Browser Materi, Forum Diskusi
-  // - Guru BK: Dashboard, Jadwal Konseling, Review Jurnal, Bank Materi, Browser Materi, Kelola Diskusi, Forum Diskusi
-  // - Guru Wali Kelas: Dashboard, Browser Materi, Kelola Diskusi, Forum Diskusi
-  // - Admin: Semua modul
-  const allMenuItems = [
-    { name: "Dashboard", icon: Home, page: "Dashboard", allowedRoles: ["Admin", "Guru BK", "Guru Wali Kelas"] },
-    { name: "Data Siswa", icon: GraduationCap, page: "DataSiswa", allowedRoles: ["Admin"] },
-    { name: "Data Guru", icon: Users, page: "DataGuru", allowedRoles: ["Admin"] },
-    { name: "Jadwal Konseling", icon: Calendar, page: "JadwalKonseling", allowedRoles: ["Admin", "Guru BK"] },
-    { name: "Booking Konseling", icon: BookOpen, page: "BookingKonseling", allowedRoles: ["Admin", "Siswa"] },
-    { name: "Jurnal Harian", icon: BookText, page: "JurnalHarian", allowedRoles: ["Admin", "Siswa"] },
-    { name: "Review Jurnal", icon: FileCheck, page: "ReviewJurnal", allowedRoles: ["Admin", "Guru BK"] },
-    { name: "Bank Materi", icon: FolderOpen, page: "BankMateri", allowedRoles: ["Admin", "Guru BK"] },
-    { name: "Browser Materi", icon: BookMarked, page: "BrowserMateri", allowedRoles: ["Admin", "Guru BK", "Guru Wali Kelas", "Siswa"] },
-    { name: "Kelola Diskusi", icon: Briefcase, page: "KelolaDiskusi", allowedRoles: ["Admin", "Guru BK", "Guru Wali Kelas"] },
-    { name: "Forum Diskusi", icon: MessageSquare, page: "ForumDiskusi", allowedRoles: ["Admin", "Guru BK", "Guru Wali Kelas", "Siswa"] },
-    { name: "Kelola User", icon: Shield, page: "KelolaUser", allowedRoles: ["Admin"] },
+  // All menu items - no authentication required
+  const menuItems = [
+    { name: "Dashboard", icon: Home, page: "Dashboard" },
+    { name: "Data Siswa", icon: GraduationCap, page: "DataSiswa" },
+    { name: "Data Guru", icon: Users, page: "DataGuru" },
+    { name: "Jadwal Konseling", icon: Calendar, page: "JadwalKonseling" },
+    { name: "Booking Konseling", icon: BookOpen, page: "BookingKonseling" },
+    { name: "Jurnal Harian", icon: BookText, page: "JurnalHarian" },
+    { name: "Review Jurnal", icon: FileCheck, page: "ReviewJurnal" },
+    { name: "Bank Materi", icon: FolderOpen, page: "BankMateri" },
+    { name: "Browser Materi", icon: BookMarked, page: "BrowserMateri" },
+    { name: "Kelola Diskusi", icon: Briefcase, page: "KelolaDiskusi" },
+    { name: "Forum Diskusi", icon: MessageSquare, page: "ForumDiskusi" },
+    { name: "Kelola User", icon: Shield, page: "KelolaUser" },
   ];
-
-  // Filter menu items based on user role
-  const menuItems = allMenuItems.filter(item => hasAccess(item.allowedRoles));
-
-  // Show message if user doesn't have role
-  if (currentUser && !userRole) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-sky-50 flex items-center justify-center p-4">
-        <div className="max-w-md w-full bg-white rounded-2xl shadow-2xl p-8 text-center">
-          <div className="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-            <Shield className="w-10 h-10 text-red-600" />
-          </div>
-          <h1 className="text-2xl font-bold text-gray-900 mb-3">Akses Ditolak</h1>
-          <p className="text-gray-600 mb-6">
-            Akun Anda belum terdaftar dalam sistem atau belum diberi akses. Silakan hubungi administrator untuk mengatur akun Anda.
-          </p>
-          <Button
-            onClick={handleLogout}
-            className="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700"
-          >
-            <LogOut className="w-5 h-5 mr-2" />
-            Logout
-          </Button>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-sky-50">
@@ -181,21 +99,6 @@ export default function Layout({ children, currentPageName }) {
           </div>
         </div>
 
-        {/* User Info */}
-        {!sidebarCollapsed && currentUser && (
-          <div className="p-4 border-b-2 border-sky-200 bg-gradient-to-br from-sky-50 to-white">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-sky-400 to-blue-500 flex items-center justify-center text-white font-bold text-lg shadow-lg">
-                <User className="w-6 h-6" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="font-bold text-gray-900 truncate">{currentUser.full_name || currentUser.email}</p>
-                <p className="text-xs text-gray-600 truncate">{userRole || "No Role"}</p>
-              </div>
-            </div>
-          </div>
-        )}
-
         {/* Collapse Button (Desktop Only) */}
         <div className="hidden lg:block absolute -right-3 top-24 z-20">
           <Button
@@ -238,20 +141,6 @@ export default function Layout({ children, currentPageName }) {
             );
           })}
         </nav>
-
-        {/* Logout Button */}
-        <div className="p-4 border-t-2 border-sky-200 sticky bottom-0 bg-white">
-          <Button
-            onClick={handleLogout}
-            variant="outline"
-            className={`${
-              sidebarCollapsed ? "w-12 h-12 p-0 mx-auto" : "w-full"
-            } border-2 border-red-300 text-red-600 hover:bg-red-50 hover:border-red-400 font-semibold`}
-          >
-            <LogOut className={`w-5 h-5 ${sidebarCollapsed ? "" : "mr-2"}`} />
-            {!sidebarCollapsed && "Logout"}
-          </Button>
-        </div>
       </aside>
 
       {/* Mobile Overlay */}
