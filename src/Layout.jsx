@@ -15,7 +15,6 @@ import {
   ChevronLeft,
   ChevronRight,
   FileCheck,
-  Shield,
   BookMarked,
   Briefcase
 } from "lucide-react";
@@ -41,7 +40,6 @@ export default function Layout({ children, currentPageName }) {
     { name: "Browser Materi", icon: BookMarked, page: "BrowserMateri" },
     { name: "Kelola Diskusi", icon: Briefcase, page: "KelolaDiskusi" },
     { name: "Forum Diskusi", icon: MessageSquare, page: "ForumDiskusi" },
-    { name: "Kelola User", icon: Shield, page: "KelolaUser" },
   ];
 
   return (

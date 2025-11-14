@@ -1,6 +1,6 @@
 import React from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Users, Calendar, Star, BookOpen, GraduationCap, BookText, FolderOpen, MessageSquare, FileCheck, Shield } from "lucide-react";
+import { Users, Calendar, Star, BookOpen, GraduationCap, BookText, FolderOpen, MessageSquare, FileCheck } from "lucide-react";
 import GuruManagement from "../components/konseling/GuruManagement";
 import JadwalManagement from "../components/konseling/JadwalManagement";
 import BookingManagement from "../components/booking/BookingManagement";
@@ -9,7 +9,6 @@ import JurnalHarianManagement from "../components/jurnal/JurnalHarianManagement"
 import ReviewJurnalManagement from "../components/jurnal/ReviewJurnalManagement";
 import MateriKonselingManagement from "../components/materi/MateriKonselingManagement";
 import DiscussionManagement from "../components/diskusi/DiscussionManagement";
-import UserManagement from "../components/user/UserManagement";
 
 export default function Home() {
   return (
@@ -33,7 +32,7 @@ export default function Home() {
       {/* Main Tabs */}
       <Tabs defaultValue="siswa" className="w-full">
         <div className="flex justify-center mb-10">
-          <TabsList className="grid w-full max-w-7xl grid-cols-3 lg:grid-cols-9 h-auto lg:h-16 bg-white shadow-xl rounded-2xl p-2 border-2 border-sky-200 gap-2">
+          <TabsList className="grid w-full max-w-7xl grid-cols-4 lg:grid-cols-8 h-auto lg:h-16 bg-white shadow-xl rounded-2xl p-2 border-2 border-sky-200 gap-2">
             <TabsTrigger 
               value="siswa" 
               className="flex items-center gap-2 rounded-xl text-xs md:text-base font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-400 data-[state=active]:to-purple-500 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300"
@@ -97,14 +96,6 @@ export default function Home() {
               <MessageSquare className="w-5 h-5" />
               <span className="hidden sm:inline">Diskusi</span>
             </TabsTrigger>
-
-            <TabsTrigger 
-              value="user"
-              className="flex items-center gap-2 rounded-xl text-xs md:text-base font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-indigo-500 data-[state=active]:to-purple-500 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300"
-            >
-              <Shield className="w-5 h-5" />
-              <span className="hidden sm:inline">User</span>
-            </TabsTrigger>
           </TabsList>
         </div>
 
@@ -138,10 +129,6 @@ export default function Home() {
 
         <TabsContent value="diskusi">
           <DiscussionManagement />
-        </TabsContent>
-
-        <TabsContent value="user">
-          <UserManagement />
         </TabsContent>
       </Tabs>
     </div>
